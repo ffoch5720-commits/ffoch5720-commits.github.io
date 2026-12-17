@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中小企业 AI 增能手册 · FOCH 范海龙</title>
+<meta name="description" content="面向 15–100 人企业的 AI 试点手册。查看 14 天验收步骤，切换两种业务场景，试算投入回报。">
+<link rel="canonical" href="https://ffoch5720-commits.github.io/playbook.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="中小企业 AI 增能手册 · FOCH 范海龙">
+<meta property="og:description" content="面向 15–100 人企业的 AI 试点手册。查看 14 天验收步骤，切换两种业务场景，试算投入回报。">
+<meta property="og:url" content="https://ffoch5720-commits.github.io/playbook.html">
+<meta property="og:image" content="https://ffoch5720-commits.github.io/assets/cover.jpg">
+<meta property="og:image:alt" content="FOCH 范海龙的交互作品集">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/site.css">
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0;gap:26px;list-style:none}
+.flow li{border-top:var(--rule);padding-top:16px}
+.flow b{font-size:20px;letter-spacing:-.04em}
+.flow p{margin-top:8px;font-size:15px}
+.route .paper{position:relative;padding-top:32px}
+.route .paper:before{content:"";position:absolute;top:-4px;left:28px;width:7px;height:7px;background:var(--gold);}
+.route{margin-top:36px;background:linear-gradient(var(--gold),var(--gold)) left top/85% 1px no-repeat}
+.route strong{color:var(--gold);font-size:14px}.route h3{margin-top:8px}
+.calc{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(20px,4vw,60px);margin:22px 0}
+#mode{display:flex;padding:5px;border:var(--rule);font-size:14px}
+#mode button{flex:1;padding:9px 3px;color:var(--ink);font-weight:300}
+#mode [aria-pressed=true]{background:var(--ink);color:var(--black)}
+#inputs label{display:block;margin-top:18px}
+#inputs .row{display:flex;justify-content:space-between;color:var(--text);font-size:15px}
+#inputs b{color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{appearance:none;display:block;width:100%;height:28px;margin:0;background:linear-gradient(to right,var(--gold) var(--pct),var(--well) var(--pct)) center/100% 2px no-repeat}
+input::-webkit-slider-thumb{appearance:none;width:10px;height:18px;border:0;background:var(--gold);}
+input::-moz-range-thumb{width:10px;height:18px;border:0;border-radius:0;background:var(--gold);}
+.result{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:var(--black);padding:clamp(18px,2.4vw,40px)}
+.result strong{color:var(--text);font-size:15px}
+.badge{color:var(--gold);border:1px solid #d4a35980;font-weight:300;font-size:13px;padding:2px 12px;margin:18px 0 6px}
+.loss{color:var(--gold)}
+output{font-size:clamp(38px,5.1vw,76px);line-height:1.14;letter-spacing:-.06em;font-weight:200;color:var(--ink);font-variant-numeric:tabular-nums}
+.result .note{font-size:14px}
+details{border-top:var(--rule)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;list-style:none;cursor:pointer;font-size:clamp(16px,1.4vw,20px);font-weight:300;padding:20px 0}
+summary::-webkit-details-marker{display:none}
+summary::marker{content:""}
+summary:after{content:"+";font-size:22px}
+details[open] summary:after{content:"−"}
+details p{max-width:760px;padding-bottom:24px}
+@media(max-width:900px){.flow{grid-template-columns:1fr 1fr}.route{background:none}.calc{grid-template-columns:1fr}.route .paper{padding-top:20px}}
+@media(max-width:540px){.flow{grid-template-columns:1fr;gap:16px}.calc{padding:14px}#mode{font-size:13px}output{font-size:11vw}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="rail wrap">
+    <a class="brand" href="index.html" aria-label="FOCH 范海龙，返回首页">FOCH</a>
+    <nav aria-label="主导航">
+      <a href="index.html#work">WORK</a>
+      <a href="bench.html">合规评测</a>
+      <a href="playbook.html" aria-current="page">增能手册</a>
+      <a href="anatomy-demo/index.html">3D 正畸</a>
+      <button class="copy" aria-label="CONTACT 复制邮箱">CONTACT</button>
+    </nav>
+  </div>
+</header>
+<div id="toast" role="status"></div>
+<div class="progress" aria-hidden="true"></div>
+<main class="wrap">
+<section class="lead">
+<div class="kicker">02　中小企业 AI 增能手册 · v0.2.1 · CC BY 4.0</div>
+<h1>cn-smb-ai-<span>augmentation-playbook</span></h1>
+<p>增长不增编 × 编外学徒制。写给 15–100 人传统民企，先让 AI 帮一线查漏、起草，再由员工拍板。两周后看员工还用不用，下游有没有多返工。</p>
+<a class="btn" href="https://github.com/ffoch5720-commits/cn-smb-ai-augmentation-playbook" target="_blank" rel="noopener">VISIT GITHUB REPOSITORY <span>↗</span></a>
+</section>
+<section class="block">
+<h2>一个试点，四层判断</h2>
+<ol class="flow">
+<li><b>战略 · 谁来拍板</b><p>让 AI 接过重复的初筛，业务员保留决定权。顾问不越权承诺用工安排。</p></li>
+<li><b>依据 · 谁多做了事</b><p>回看中国五轮企业变革。从机纱配手织到数智化，问清谁受损、谁多干活、订单有没有增加。</p></li>
+<li><b>打法 · 从哪入手</b><p>只选一个常见的小任务，绕开采购、底价和家族财务，放进员工现有的工作入口。</p></li>
+<li><b>验收 · 谁来签字</b><p>不同模型独立挑错，程序算账。实测项和未实测项分开写，负责人签回执。</p></li>
+</ol></section>
+<section class="block"><h2>外来顾问的 14 天三关</h2>
+<div class="grid route">
+<article class="paper"><strong>第 0 天</strong><h3>签单前，约好怎么验</h3><p>圈定一个任务，约好使用率、下游返工基线、预算上限和叫停日。异常单由谁接手，也写在同一页上。</p></article>
+<article class="paper"><strong>第 1–7 天</strong><h3>交给普通班组试跑</h3><p>用 20 张脱敏旧单，取 12–14 张归纳，留下 6–8 张独立盲测。普通员工跑完一个周期，记下骨干救场工时和下游错漏。</p></article>
+<article class="paper"><strong>第 8–14 天</strong><h3>撤掉提醒，再看谁回来</h3><p>停止催报，观察员工遇到同类任务时是否主动再用。对照返工和错单基线，第 14 天按约复盘验收。</p></article>
+</div></section>
+<section class="block" id="roi">
+<h2>真账 ROI 计算器</h2>
+<p>先看有没有接不下的订单。A 类只计新增合格订单的实收毛利，B 类只计实际减少的返工和赔付。拖动滑轨，试算收益能否覆盖成本。</p>
+<div class="paper calc">
+<div><div id="mode" role="group" aria-label="选择收益口径"><button aria-pressed="true">A · 缺带宽</button><button aria-pressed="false">B · 需求封顶</button></div><div id="inputs"></div></div>
+<div class="result"><strong>月度净收益率 ROI</strong><span class="badge">虚构算例</span><output aria-label="虚构算例月度净收益率" aria-live="polite"></output><p class="note" id="formula"></p></div>
+</div>
+<p class="note"><strong>虚构演示算例 · v0.2.1 尚属框架参考稿，未经企业现场端到端实测。</strong> 除单量外统一使用相对单位。未兑现的碎片时间不计入现金收益。B 类已经按前后赔付差额计算，月总成本不再重复扣除赔付。</p>
+</section>
+<section class="block"><h2>老板最常问的 5 个问题</h2>
+<details><summary>为什么只写给 15–100 人的传统企业？</summary><p>这类企业往往没有算法团队，现金流敏感，经验靠老师傅口传。手册从没有程序员也能试跑的两周小任务讲起。</p></details>
+<details><summary>员工每天省一小时，公司就多赚了钱吗？</summary><p>不能直接折算。人手紧张时看多接了多少合格单，需求封顶时看返工和赔付实际降了多少。</p></details>
+<details><summary>以前上系统没人愿意用，这次怎么判断？</summary><p>让 AI 做初筛，员工拍板。把入口放在现有办公工具中，避开敏感权力区。撤掉打卡提醒，看员工是否主动回来，下游能否直接用。</p></details>
+<details><summary>聊天记录、报价单会泄密吗？谁为承诺把关？</summary><p>输入前先脱敏，只允许清单内的字段外发。身份、地址和底价要剔除，工资表与财务底账隔离。AI 只出草稿，由业务员复核后发出。</p></details>
+<details><summary>不懂代码，怎么防 AI 编造和迎合？</summary><p>先脱敏，七类高风险操作先问人。查无实据就答「根据现有资料无法确认」。重要决策让不同厂商的模型双盲挑错，交给程序算账，最后把已实测和未实测分列，由真人签字。</p></details>
+</section></main>
+<footer class="wrap next"><a href="bench.html">销售 AI 合规评测 →</a><a href="anatomy-demo/index.html">3D 正畸交互课件 →</a></footer>
+<script>
+(()=>{
+  const root=document.documentElement,topbar=document.querySelector('.top');
+  function progress(){
+    const total=root.scrollHeight-innerHeight;
+    root.style.setProperty('--read',total?Math.min(1,Math.max(0,scrollY/total)):0);
+    topbar.classList.toggle('scrolled',scrollY>8);
+  }
+  function fit(){
+    root.style.setProperty('--screen-h',innerHeight+'px');
+    progress();
+  }
+  fit();
+  addEventListener('resize',fit);
+  addEventListener('scroll',progress,{passive:true});
+  new ResizeObserver(progress).observe(document.body);
+  let hideToast;
+  document.querySelector('.copy').onclick=async()=>{
+    const email='ffoch5720@gmail.com',toast=document.querySelector('#toast');
+    try {
+      await navigator.clipboard.writeText(email);
+      toast.textContent='已复制 '+email;
+    } catch {window.prompt('请手动复制邮箱',email);return}
+    clearTimeout(hideToast);hideToast=setTimeout(()=>toast.textContent='',2600);
+  };
+})();
+</script>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+function toggle(group, select) {
+  const buttons=all(group+' button');
+  buttons.forEach((btn,i)=>btn.onclick=()=>{
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+    select(i);
+  });
+}
+const modes=[
+  [['新增已回款合格单量',0,30,12],['每单实收毛利指数',1,20,8],['月总成本指数',1,160,60]],
+  [['原返工赔付指数',0,160,110],['现返工赔付指数',0,160,40],['月总成本指数',1,160,50]]
+];
+function calculator(i) {
+  const fields=modes[i];
+  function update() {
+    const [a,b,c]=fields.map(field=>field[3]);
+    const net=(i ? a-b : a*b)-c;
+    const percent=Math.round(Math.abs(net)*1000/c)/10;
+    const out=$('output');
+    out.value=(net<0?'−':net>0?'+':'')+percent.toFixed(1)+'%';
+    out.classList.toggle('loss',net<0);
+    $('#formula').textContent=(i?'只计实际减损。':'只计新增合格单毛利。')+'（'+a+(i?' − ':' × ')+b+' − '+c+'）÷ '+c+'。总成本含工具、维护、复核、救场'+(i?'。':'及新增返工。');
+  }
+  $('#inputs').replaceChildren(...fields.map(field=>{
+    const label=document.createElement('label');
+    label.innerHTML='<span class="row"><span></span><b></b></span><input type="range">';
+    label.querySelector('span span').textContent=field[0];
+    const input=label.querySelector('input');
+    input.min=field[1];input.max=field[2];input.value=field[3];
+    input.oninput=()=>{
+      field[3]=input.valueAsNumber;
+      label.querySelector('b').textContent=field[3];
+      input.style.setProperty('--pct',(field[3]-field[1])*100/(field[2]-field[1])+'%');
+      update();
+    };
+    input.oninput();return label;
+  }));
+}
+toggle('#mode',calculator);calculator(0);
+
+
+</script>
+</body>
+</html>

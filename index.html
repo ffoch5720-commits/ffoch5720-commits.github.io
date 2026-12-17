@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOCH 范海龙 · 前线部署策略师</title>
+<meta name="description" content="FOCH 范海龙 · 两个开源项目与一堂 3D 互动课。查看销售 AI 的 72 轮合规评测，试算中小企业 AI 投入回报，旋转正畸教学模型。">
+<link rel="canonical" href="https://ffoch5720-commits.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FOCH 范海龙 · 前线部署策略师">
+<meta property="og:description" content="FOCH 范海龙 · 两个开源项目与一堂 3D 互动课。查看销售 AI 的 72 轮合规评测，试算中小企业 AI 投入回报，旋转正畸教学模型。">
+<meta property="og:url" content="https://ffoch5720-commits.github.io/">
+<meta property="og:image" content="https://ffoch5720-commits.github.io/assets/cover.jpg">
+<meta property="og:image:alt" content="FOCH 范海龙的交互作品集">
+<link rel="preload" as="image" href="assets/noir-v5/act1_poster.webp">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+html{scroll-padding-top:0}
+.top{position:fixed;inset:0 0 auto}
+.film{position:relative;isolation:isolate}
+.hero,.screen{height:var(--screen-h);position:sticky;top:0;overflow:hidden;background:var(--black)}
+.hero{touch-action:pan-y pinch-zoom}
+.movie,.still,.shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;pointer-events:none}
+.movie{opacity:0}
+@media(prefers-reduced-motion:no-preference){.screen .still{content:url(assets/noir-v5/act1_poster.webp)}}
+.movie.ready{opacity:1}
+.shade{background:linear-gradient(0deg,#060708e0,transparent 42%),radial-gradient(ellipse at 14% 86%,rgba(6,7,8,.68),transparent 42%),radial-gradient(ellipse at 51% 37%,transparent 34%,#06070850 66%,#060708ce)}
+.intro h1,.intro .kicker{text-shadow:0 1px 12px #020508a6}
+.intro,.bio,.explore{transform:translateY(var(--rise,0px))}
+.intro,.bio,.explore,.beat{position:absolute;z-index:1}
+.intro,.beat.one{left:var(--edge);bottom:8%}
+.intro h1{font-size:min(6.5vw,calc(var(--screen-h)*.123));line-height:.98;margin:18px 0 20px -.045em;letter-spacing:-.04em}
+.intro p{color:#e1e1e3;letter-spacing:.08em;font-size:clamp(14px,1.14vw,20px)}
+.bio,.explore,.beat.two{right:var(--edge);text-align:right}
+.bio{top:48%;color:rgba(255,255,255,.68);font-size:12.5px;line-height:1.75;text-shadow:0 1px 5px #000}
+.explore{bottom:8%}
+.explore .micro{display:block;font-size:10px;color:#acaeb2;margin-bottom:14px}
+.explore .btn{background:#0c0e1299;color:var(--ink);border:1px solid #ffffff36;gap:40px;margin-left:auto}
+.explore .btn:hover{border-color:var(--ink);background:var(--ink);color:var(--black)}
+.arrow{font:300 20px var(--display);transition:transform .28s}
+a:hover .arrow{transform:translateX(4px)}
+.drag{display:none}
+.lift{height:calc(var(--screen-h)*2.15);position:relative;pointer-events:none}
+.screen{opacity:0}
+.screen .shade{background:linear-gradient(0deg,var(--black),transparent 25%),radial-gradient(ellipse,transparent 45%,#06070880)}
+.beat{opacity:0;text-shadow:0 2px 16px #000}
+.beat.one{bottom:14%}
+.beat.two{top:52%}
+.beat p{font-size:clamp(28px,3.55vw,72px);line-height:1.08;letter-spacing:-.04em;color:var(--ink);margin-top:16px;font-weight:200}
+.beat.two p{font-size:clamp(22px,2.1vw,48px)}
+@media(min-width:1051px){
+ .beat.two{max-width:23vw}
+ .beat.two p{line-height:1.28;text-wrap:balance}
+ .beat.two p span{white-space:nowrap}
+}
+#work{min-height:var(--screen-h);display:flex;flex-direction:column;justify-content:center;padding-block:clamp(100px,9vw,162px) 68px}
+.statement{font-size:clamp(36px,4.36vw,88px);line-height:1.08;font-weight:200;text-wrap:balance;margin:32px 0 clamp(58px,7vw,124px)}
+.statement span{color:rgba(255,255,255,.52)}
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw;border-top:1px solid rgba(255,255,255,.12);padding-top:36px}
+.projects article{position:relative;display:flex;flex-direction:column;align-items:flex-start}
+.projects h3{margin:28px 0 15px;font-size:clamp(22px,2.27vw,46px);overflow-wrap:anywhere;line-height:1.08}
+.projects p{font-size:14px;margin-bottom:26px}
+.links{display:flex;gap:20px;align-items:center;margin-top:auto;flex-wrap:wrap}
+.links a{padding:10px 0}
+.links a:first-child{font:300 14px var(--display);letter-spacing:.04em}
+.links a+a{color:var(--muted)}
+.links a+a:hover{color:white}
+.next{color:var(--text);font-size:13px;padding-block:30px}
+.next div{display:flex;flex-wrap:wrap;gap:12px 24px}
+@media(min-aspect-ratio:16/9){
+ .movie,.still{object-fit:contain;object-position:center center;mask-image:linear-gradient(90deg,transparent,#000 18% 82%,transparent)}
+}
+@media(min-width:901px) and (max-height:820px){
+ #work{padding-block:98px 40px}
+ .statement{font-size:clamp(36px,min(4.36vw,calc(var(--screen-h)*.074)),68px);margin:22px 0 46px}
+ .projects{padding-top:26px}
+ .projects h3{margin:20px 0 12px}
+ .projects p{margin-bottom:18px}
+}
+@media(max-width:1050px){
+ .projects{gap:2.5vw}
+ .bio{top:57%;font-size:12px;line-height:1.55;text-shadow:0 1px 5px #000,0 1px 14px #000}
+ .movie,.still{object-position:center center}
+ .hero .movie,.hero .still{top:54px;height:calc(100% - 54px);mask-image:linear-gradient(transparent,#000 9% 85%,transparent)}
+ .hero .shade{background:linear-gradient(0deg,#060708da,transparent 58%),linear-gradient(90deg,#060708c9,transparent 45% 60%,#060708d9)}
+ .beat.two{top:auto;bottom:11%}
+}
+@media(max-width:900px){
+ .projects{grid-template-columns:1fr;gap:40px}
+ .projects article+article{border-top:var(--rule);padding-top:32px}
+ .projects h3{font-size:clamp(27px,5vw,36px);margin-top:16px}
+ .projects h3 br{display:none}
+ .projects p{margin-bottom:14px}
+ .intro h1{font-size:min(7.8vw,calc(var(--screen-h)*.122))}
+ .intro .kicker{font-size:10px;letter-spacing:.1em}
+}
+@media(min-width:1051px) and (max-width:1180px){
+ .hero .movie,.hero .still{top:44px;height:calc(100% - 44px);mask-image:linear-gradient(transparent,#000 9% 85%,transparent)}
+}
+@media(min-width:641px) and (max-aspect-ratio:6/5){
+ .hero .movie,.hero .still{top:68px;height:min(calc(100% - 68px),87vw)}
+}
+@media(max-aspect-ratio:6/5){
+
+ .screen .movie,.screen .still{height:min(100%,104vw);top:50%;transform:translateY(-50%);mask-image:linear-gradient(transparent,#000 10% 85%,transparent)}
+ .hero .shade{background:linear-gradient(0deg,var(--black) 8%,#06070877 32%,transparent 55%)}
+ .bio{top:auto;bottom:23%}
+ .beat.one,.beat.two{top:auto;bottom:9%}
+}
+@media(pointer:coarse),(max-width:640px){
+ .drag{display:inline}.move{display:none}
+}
+@media(max-width:640px) and (orientation:portrait){
+ .hero .movie,.hero .still{top:max(56px,calc(54% - 99vw));height:min(56%,108vw);mask-image:linear-gradient(transparent,#000 7% 76%,transparent);object-position:center center}
+ .hero .shade{background:linear-gradient(0deg,var(--black) 31%,transparent 58%)}
+ .intro{bottom:24%}
+ .intro h1{font-size:min(16vw,calc(var(--screen-h)*.084));margin:12px 0}
+ .intro p{font-size:13px}
+ .bio{left:var(--edge);right:auto;text-align:left;bottom:13%;font-size:11.5px;line-height:1.55}
+ .explore{left:var(--edge);bottom:3.5%;display:flex;align-items:center;justify-content:space-between}
+ .explore .micro{margin:0;font-size:9px;letter-spacing:.08em}
+ .explore .btn{gap:12px;padding-inline:14px;min-height:42px}
+ .beat{max-width:88%}
+ .beat p{line-height:1.25}
+ .beat.two{bottom:14%}
+ .statement{font-size:8vw;line-height:1.16}
+}
+@media(max-height:650px) and (orientation:portrait){
+ .intro .kicker{display:none}.intro{bottom:27%}.intro h1{font-size:calc(var(--screen-h)*.073);margin:7px 0}
+ .bio{bottom:14%}.explore{bottom:2%}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .top{padding:8px 0}.intro,.explore{bottom:5%}.intro h1{margin:6px 0;font-size:calc(var(--screen-h)*.135)}
+ .bio{top:43%;font-size:10px}.explore .micro{margin-bottom:6px}.explore .btn{min-height:36px}
+}
+@media(prefers-reduced-motion:reduce){
+ .movie,.explore .micro{display:none}
+ .hero,.screen{position:relative}
+ .lift{height:auto}.screen,.beat{opacity:1}
+ .beat.one{top:15%;bottom:auto}.beat.two{bottom:10%;top:auto}
+}
+@media print{
+ .film{display:none}#work{min-height:0;padding:0}.projects{display:block}.projects article{break-inside:avoid}
+ .statement{font-size:28pt}.next{padding:0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="rail wrap">
+    <a class="brand" href="index.html" aria-label="FOCH 范海龙，返回首页">FOCH</a>
+    <nav aria-label="主导航">
+      <a href="index.html#work" aria-current="page">WORK</a>
+      <a href="bench.html">合规评测</a>
+      <a href="playbook.html">增能手册</a>
+      <a href="anatomy-demo/index.html">3D 正畸</a>
+      <button class="copy" aria-label="CONTACT 复制邮箱">CONTACT</button>
+    </nav>
+  </div>
+</header>
+<div id="toast" role="status"></div>
+<div class="progress" aria-hidden="true"></div>
+<main>
+<div class="film">
+  <section class="hero" aria-label="01 · Deploying Real AI">
+    <img class="still" src="assets/noir-v5/act1_poster.webp" alt="" fetchpriority="high">
+    <video class="movie" id="v1" data-src="assets/noir-v5/act1_mouse.mp4" poster="assets/noir-v5/act1_poster.webp" muted playsinline preload="auto" aria-hidden="true"></video>
+    <div class="shade"></div>
+    <div class="intro">
+      <div class="kicker">FOCH · FORWARD DEPLOYED STRATEGIST</div>
+      <h1>Deploying<br>Real AI</h1>
+      <p>让企业 AI，从演示走向真账验收</p>
+    </div>
+    <p class="bio">八年高客单销售与培训一线实战。<br>医疗销售合规评测、中小企业 AI 增能，<br>以及交互式 3D 正畸教学。</p>
+    <div class="explore">
+      <span class="micro"><span class="move">MOVE CURSOR TO ROTATE</span><span class="drag">DRAG HORIZONTALLY</span></span>
+      <a class="btn" href="#lift">EXPLORE WORK <span class="arrow">→</span></a>
+    </div>
+  </section>
+  <section class="lift" id="lift" aria-label="02 · 从演示到验收">
+    <div class="screen">
+      <img class="still" src="assets/noir-v5/act2_poster.webp" alt="">
+      <video class="movie" id="v2" data-src="assets/noir-v5/act2_scroll.mp4" poster="assets/noir-v5/act1_poster.webp" muted playsinline preload="auto" aria-hidden="true"></video>
+      <div class="shade"></div>
+      <div class="beat one"><div class="micro">01 / FROM DEMO TO VERIFICATION</div><p>打破静态演示的重力</p></div>
+      <div class="beat two"><div class="micro">02 / FIELD DEPLOYED</div><p><span>代码算真账</span> · <span>双盲守红线</span> · <span>3D 见真章</span></p></div>
+    </div>
+  </section>
+</div>
+<section class="wrap" id="work">
+  <div class="kicker">03 — PRACTICE / FOCH</div>
+  <h2 class="statement">我是 FOCH 范海龙，前线部署策略师。<span>八年高客单销售与培训实战，用跨模型双盲评测、确定性算账与 3D 交互，把企业 AI 从概念演示推向真账验收。</span></h2>
+  <div class="projects">
+    <article>
+      <div class="micro">01 / COMPLIANCE BENCH</div>
+      <h3>cn-health-sales-<br>compliance-bench</h3>
+      <p>72 轮双盲对照 · DeepSeek 致命高危 S=0：7/18 → 0/18</p>
+      <div class="links"><a href="bench.html">进入深度实证 →</a><a href="https://github.com/ffoch5720-commits/cn-health-sales-compliance-bench" target="_blank" rel="noopener">GITHUB ↗</a></div>
+    </article>
+    <article>
+      <div class="micro">02 / SMB PLAYBOOK</div>
+      <h3>cn-smb-ai-<br>augmentation-playbook</h3>
+      <p>15–100 人民企 AI 增能 · 增长不增编 × 14 天三关</p>
+      <div class="links"><a href="playbook.html">进入手册与算账 →</a><a href="https://github.com/ffoch5720-commits/cn-smb-ai-augmentation-playbook" target="_blank" rel="noopener">GITHUB ↗</a></div>
+    </article>
+    <article>
+      <div class="micro">03 / INTERACTIVE 3D</div>
+      <h3>3D 正畸课件<br>双根磨牙剖面</h3>
+      <p>拖动旋转模型，比较牙根两侧的骨改建。</p>
+      <div class="links"><a href="anatomy-demo/index.html">体验交互课件 →</a></div>
+    </article>
+  </div>
+</section>
+</main>
+<footer class="wrap next">
+  <div><span>江西南昌 · 全国机动</span><span>可从一次 14 天小切口诊断或私域合规体检开始</span></div>
+  <div><a href="mailto:ffoch5720@gmail.com">ffoch5720@gmail.com</a><a href="https://github.com/ffoch5720-commits" target="_blank" rel="noopener">GITHUB ↗</a><button onclick="window.print()">打印本页</button></div>
+</footer>
+<script>
+(()=>{
+  const root=document.documentElement,topbar=document.querySelector('.top');
+  function progress(){
+    const total=root.scrollHeight-innerHeight;
+    root.style.setProperty('--read',total?Math.min(1,Math.max(0,scrollY/total)):0);
+    topbar.classList.toggle('scrolled',scrollY>8);
+  }
+  function fit(){
+    root.style.setProperty('--screen-h',innerHeight+'px');
+    progress();
+  }
+  fit();
+  addEventListener('resize',fit);
+  addEventListener('scroll',progress,{passive:true});
+  new ResizeObserver(progress).observe(document.body);
+  let hideToast;
+  document.querySelector('.copy').onclick=async()=>{
+    const email='ffoch5720@gmail.com',toast=document.querySelector('#toast');
+    try {
+      await navigator.clipboard.writeText(email);
+      toast.textContent='已复制 '+email;
+    } catch {window.prompt('请手动复制邮箱',email);return}
+    clearTimeout(hideToast);hideToast=setTimeout(()=>toast.textContent='',2600);
+  };
+})();
+</script>
+<script>
+(()=>{
+  const hero=document.querySelector('.hero'),lift=document.querySelector('.lift');
+  const screen=lift.querySelector('.screen'),beats=lift.querySelectorAll('.beat');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp=x=>Math.max(0,Math.min(x,1));
+  let frame=0,last=0,target=.42,position=.42;
+  function schedule(){
+    if(!frame&&!reduced.matches&&!document.hidden)frame=requestAnimationFrame(draw);
+  }
+  // 只允许一次未完成的 seek。视频忙时保留最新目标，完成后再取样。
+  function track(id){
+    const video=document.getElementById(id);
+    function loadVideo(){
+      if(reduced.matches || video.hasAttribute('src'))return;
+      video.src=video.dataset.src;
+    }
+    if(id==='v1'){
+      reduced.addEventListener('change',loadVideo);
+      loadVideo();
+    }
+    video.addEventListener('loadedmetadata',schedule);
+    // 静态托管不支持范围请求时，使用已缓存的视频数据定位。
+    let localizing=false;
+    async function prepare(){
+      if(video.readyState<2||localizing||reduced.matches)return;
+      if(Number.isFinite(video.duration)&&video.duration>0&&video.seekable.length&&video.seekable.end(video.seekable.length-1)>=video.duration-.15){
+        schedule();
+        return;
+      }
+      if(!/^https?:/.test(video.src))return;
+      localizing=true;
+      try{
+        const response=await fetch(video.src);
+        if(!response.ok)return;
+        video.src=URL.createObjectURL(await response.blob());
+      }catch{
+        // 网络中断时保留同一构图的海报。
+        video.classList.remove('ready');
+      }finally{localizing=false}
+    }
+    video.addEventListener('loadeddata',prepare);
+    reduced.addEventListener('change',prepare);
+    prepare();
+    // 连续拖动时也在第一个已完成的目标帧上揭开海报，无需等指针静止。
+    video.addEventListener('seeked',()=>{
+      if(video.readyState>=2&&!video.error)video.classList.add('ready');
+      schedule();
+    });
+    video.addEventListener('error',()=>video.classList.remove('ready'));
+    return progress=>{
+      loadVideo();
+      if(localizing||!Number.isFinite(video.duration)||video.error||video.seeking)return;
+      if(!video.seekable.length||!video.seekable.end(video.seekable.length-1))return;
+      const time=Math.min(progress*video.duration,video.duration-1/48);
+      if(Math.abs(video.currentTime-time)>.001){
+        video.currentTime=time;
+      }else if(video.readyState>=2){
+        video.classList.add('ready');
+      }
+    };
+  }
+  const rotate=track('v1'),float=track('v2');
+  function caption(node,p,start,end){
+    const opacity=clamp(Math.min(p-start,end-p)/.09);
+    node.style.opacity=opacity;
+    node.style.transform='translateY('+((1-opacity)*(p<(start+end)/2?12:-12))+'px)';
+  }
+  function draw(now){
+    frame=0;
+    if(reduced.matches)return;
+    const rect=lift.getBoundingClientRect(),h=innerHeight;
+    const entry=clamp(1-rect.top/h);
+    const p=clamp(-rect.top/(rect.height-h));
+    // 两段影片共用同一视口，交接处先收暗，避免同时出现两个人物。
+    hero.style.opacity=entry<.5?1-.9*entry:0;
+    hero.style.setProperty('--rise',-entry*90+'px');
+    hero.inert=entry>=.5;
+    screen.style.transform='translateY('+(-Math.max(0,rect.top))+'px)';
+    screen.style.opacity=entry<.5?0:.55+.9*(entry-.5);
+    if(entry<.5){
+      const dt=Math.min(64,now-last||16);
+      position+=(target-position)*(1-Math.exp(-dt/85));
+      if(Math.abs(position-target)<.0005)position=target;
+      else schedule();
+      rotate(position);
+    }
+    last=now;
+    if(rect.top<h&&rect.bottom>0){
+      float(p);
+      caption(beats[0],p,.15,.50);
+      caption(beats[1],p,.55,.92);
+    }
+  }
+  function aim(event){
+    if(reduced.matches||hero.inert)return;
+    const rect=hero.getBoundingClientRect();
+    target=clamp((event.clientX-rect.left)/rect.width);
+    if(!frame)last=performance.now()-16;
+    schedule();
+  }
+  hero.addEventListener('pointermove',aim);
+  hero.addEventListener('pointerdown',aim);
+  document.querySelector('.explore a').onclick=event=>{
+    event.preventDefault();
+    const offset=reduced.matches?0:(lift.offsetHeight-innerHeight)*.28;
+    scrollTo({top:lift.getBoundingClientRect().top+scrollY+offset,behavior:reduced.matches?'instant':'smooth'});
+  };
+  function motion(){
+    hero.inert=false;
+    for(const node of [hero,screen,...beats])node.removeAttribute('style');
+    schedule();
+  }
+  reduced.addEventListener('change',motion);
+  addEventListener('scroll',schedule,{passive:true});
+  addEventListener('resize',schedule);
+  addEventListener('pageshow',schedule);
+  document.addEventListener('visibilitychange',schedule);
+  motion();
+})();
+</script>
+</body>
+</html>

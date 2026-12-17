@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 正畸交互课件 · FOCH 范海龙</title>
+<meta name="description" content="旋转双根磨牙剖面，切换四种讲解模式，观察压力侧、张力侧与牙槽骨改建。">
+<link rel="canonical" href="https://ffoch5720-commits.github.io/anatomy-demo/index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="3D 正畸交互课件 · FOCH 范海龙">
+<meta property="og:description" content="旋转双根磨牙剖面，切换四种讲解模式，观察压力侧、张力侧与牙槽骨改建。">
+<meta property="og:url" content="https://ffoch5720-commits.github.io/anatomy-demo/index.html">
+<meta property="og:image" content="https://ffoch5720-commits.github.io/assets/cover.jpg">
+<meta property="og:image:alt" content="FOCH 范海龙的交互作品集">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+h1 span{display:inline-block}
+.lab{padding-block:clamp(16px,3vw,48px) 68px}
+h1{font-size:clamp(30px,4.4vw,82px);margin:14px 0 32px}
+#p0{display:grid;grid-template-columns: minmax(0,1.58fr) minmax(310px,1fr);gap:clamp(24px,4vw,72px);align-items:center}
+.stage{position:relative;overflow:hidden;height:clamp(490px,calc(var(--screen-h) - 306px),760px);background:radial-gradient(ellipse at 50% 40%,#202631,#0b0e13 76%);touch-action:pan-y;cursor:grab}
+.stage.drag{cursor:grabbing}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage canvas:focus-visible{outline-offset:-4px}
+.hs{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px;display:grid;place-items:center}
+.hs b{width:26px;height:26px;display:grid;place-items:center;font:500 13px/1 var(--mono);background:#10141aeb;color:white;border:1px solid #ffffff99}
+.hs:hover b,.hs[aria-pressed=true] b{color:var(--black);background:var(--gold);border-color:var(--gold)}
+.hs span{position:absolute;left:38px;top:9px;padding:2px 9px;font-size:12px;line-height:21px;white-space:nowrap;background:#080b0ef0;color:white;opacity:0;pointer-events:none}
+.hs.l span{left:auto;right:38px}
+.hs[aria-pressed=true] span,.hs:hover span{opacity:1}
+.tip,.load,#rv{position:absolute;padding:7px 12px;font-size:12px;color:var(--text);background:#090c10c9}
+.tip{left:10px;bottom:10px;pointer-events:none}
+.load{top:46%;left:50%;transform:translateX(-50%)}
+#rv{top:10px;right:10px;border:var(--rule);min-height:40px}
+#rv:hover{color:white}
+.modes{display:grid;grid-template-columns:1fr 1fr;border-top:var(--rule);border-left:var(--rule)}
+.modes button{min-height:48px;border-right:var(--rule);border-bottom:var(--rule);font-size:14px;color:var(--text)}
+.modes button:hover{color:var(--gold)}
+.modes [aria-checked=true],.modes [aria-checked=true]:hover{background:var(--ink);color:var(--black)}
+.teach{margin-top:32px;min-height:234px}
+.teach h3{line-height:1.3}
+.teach h3 em,.teach .en{display:block;color:var(--muted);font:300 14px/1.5 var(--display);letter-spacing:0;margin-top:8px}
+.ask{border-top:var(--rule);padding-top:16px;margin-top:20px;font-size:14px}
+.ask b,.note a{color:var(--gold)}
+.note{margin-top:24px;font-size:13px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+figcaption{margin-top:10px}
+@media(max-width:820px){
+ #p0,.shots{grid-template-columns:1fr;gap:20px}
+ .stage{height:clamp(350px,106vw,540px)}
+ .hs span{display:none}
+ .teach{min-height:0;margin-top:24px}
+ h1{margin-bottom:20px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="rail wrap">
+    <a class="brand" href="../index.html" aria-label="FOCH 范海龙，返回首页">FOCH</a>
+    <nav aria-label="主导航">
+      <a href="../index.html#work">WORK</a>
+      <a href="../bench.html">合规评测</a>
+      <a href="../playbook.html">增能手册</a>
+      <a href="../anatomy-demo/index.html" aria-current="page">3D 正畸</a>
+      <button class="copy" aria-label="CONTACT 复制邮箱">CONTACT</button>
+    </nav>
+  </div>
+</header>
+<div id="toast" role="status"></div>
+<div class="progress" aria-hidden="true"></div>
+<main class="wrap">
+<section class="lab">
+<div class="kicker">03　Interactive 3D / Orthodontics</div>
+<h1>牙齿移动时，<wbr><span>牙槽骨如何变化？</span></h1>
+<div id="p0">
+    <div class="stage" id="stage">
+      <canvas id="cv" tabindex="0" role="img" aria-label="双根磨牙与牙槽骨剖面的三维模型。拖拽或按方向键旋转视角。"></canvas>
+      <div class="load" id="load">正在生成模型</div>
+      <span class="tip">拖拽旋转，点标号看讲解</span>
+      <button class="reset" type="button" id="rv">重置视角</button>
+    </div>
+<aside>
+    <div class="seg modes" style="--n:4" id="md" role="radiogroup" aria-label="讲课模式">
+      <button type="button" role="radio" aria-checked="true">全景解剖</button><button type="button" role="radio" aria-checked="false" tabindex="-1">压力侧·骨吸收</button><button type="button" role="radio" aria-checked="false" tabindex="-1">张力侧·骨沉积</button><button type="button" role="radio" aria-checked="false" tabindex="-1">矫治器施力</button>
+    </div>
+    <div class="teach" id="teach" aria-live="polite"></div>
+</aside></div>
+<p class="note">双根磨牙剖面为教学示意，位移与牙周膜宽度作了放大处理。图示参数仅用于说明原理，不构成诊疗建议。　<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11915602/" target="_blank" rel="noopener">参考文献 ↗</a></p>
+</section>
+<section class="block">
+<h2>正畸生物力学教学可视化</h2>
+<div class="shots">
+<figure><a href="../assets/orthodontic-master.jpg" target="_blank" rel="noopener"><img src="../assets/orthodontic-master.jpg" loading="lazy" alt="隐形矫治分步移动的生物力学机制，完整教学总图"></a><figcaption>分步移动机制 · 查看完整总图 ↗</figcaption></figure>
+<figure><a href="../assets/orthodontic-slide.jpg" target="_blank" rel="noopener"><img src="../assets/orthodontic-slide.jpg" loading="lazy" alt="压力侧与张力侧微环境对照"></a><figcaption>压力侧与张力侧 · 查看完整课件 ↗</figcaption></figure>
+</div></section>
+</main>
+<footer class="wrap next"><a href="../bench.html">销售 AI 合规评测 →</a><a href="../playbook.html">中小企业 AI 增能手册 →</a></footer>
+<script>
+(()=>{
+  const root=document.documentElement,topbar=document.querySelector('.top');
+  function progress(){
+    const total=root.scrollHeight-innerHeight;
+    root.style.setProperty('--read',total?Math.min(1,Math.max(0,scrollY/total)):0);
+    topbar.classList.toggle('scrolled',scrollY>8);
+  }
+  function fit(){
+    root.style.setProperty('--screen-h',innerHeight+'px');
+    progress();
+  }
+  fit();
+  addEventListener('resize',fit);
+  addEventListener('scroll',progress,{passive:true});
+  new ResizeObserver(progress).observe(document.body);
+  let hideToast;
+  document.querySelector('.copy').onclick=async()=>{
+    const email='ffoch5720@gmail.com',toast=document.querySelector('#toast');
+    try {
+      await navigator.clipboard.writeText(email);
+      toast.textContent='已复制 '+email;
+    } catch {window.prompt('请手动复制邮箱',email);return}
+    clearTimeout(hideToast);hideToast=setTimeout(()=>toast.textContent='',2600);
+  };
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)},MAIL='ffoch5720@gmail.com',rm=matchMedia('(prefers-reduced-motion:reduce)');
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function seg(id,attr,pick){
+  var el=$(id),bs=[].slice.call(el.children);
+  function set(n){el.style.setProperty('--i',n);bs.forEach(function(b,i){b.setAttribute(attr,i===n);b.tabIndex=i===n?0:-1})}
+  bs.forEach(function(b,i){
+    b.addEventListener('click',function(){set(i);pick(i)});
+    b.addEventListener('keydown',function(e){var k=e.key,L=bs.length,n=k==='ArrowRight'||k==='ArrowDown'?(i+1)%L:k==='ArrowLeft'||k==='ArrowUp'?(i-1+L)%L:k==='Home'?0:k==='End'?L-1:-1;if(n<0)return;e.preventDefault();set(n);pick(n);bs[n].focus()});
+  });
+  return set;
+}
+/* C 3D 课件：距离场建模 → 网格 → 软件光栅，全部在 2D Canvas 内完成，不用 WebGL、不联网 */
+(function(){
+  var box=$('stage'),cv=$('cv'),g=cv.getContext('2d');if(!g)return;
+  var sq=Math.sqrt,ab=Math.abs,ex=Math.exp,mn=Math.min,mx=Math.max;
+  function smin(a,b,k){var h=mx(k-ab(a-b),0)/k;return mn(a,b)-h*h*k*.25}
+  function smax(a,b,k){return -smin(-a,-b,k)}
+  function ss(a,b,x){x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)}
+  function mix(a,b,t){return a+(b-a)*t}
+  function cone(x,y,z,ax,ay,bx,by,r1,r2){var dx=bx-ax,dy=by-ay,t=clamp(((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy),0,1),px=x-ax-dx*t,py=y-ay-dy*t;return sq(px*px+py*py+z*z)-mix(r1,r2,t)}
+
+  /* 根中心线：左根与右根各自自然弯曲 */
+  function root(x,y,z,m,r1,r2){var y0=-2.2,y1=m<0?-12.7:-12,yc=clamp(y,y1,y0),t=(y0-yc)/(y0-y1),xc=m<0?-(1.8+1.15*Math.sin(t*2.6)):1.8+1.25*Math.sin(t*2.2),dx=x-xc,dy=y-yc;return(sq(dx*dx+dy*dy+z*z)-mix(r1,r2,Math.pow(t,1.35)))*.95}
+  /* 牙体：牙冠、根干、近远中双根 */
+  function tooth(x,y,z){
+    var t=ss(-.8,2.9,y),u=ss(3.4,6.6,y),wx=mix(3.55,4.95,t)-.75*u,wz=mix(3.0,4.55,t)-.75*u;
+    if(y<0){wx-=y*-.05;wz+=y*.1}
+    var ax=ab(x)/wx,az=ab(z)/wz,q=Math.pow(ax*ax*ax+az*az*az,1/3),side=(q-1)*mn(wx,wz);
+    var cx=ab(x)-2.5,cz=ab(z)-1.55,top=5.35+1.35*ex(-(cx*cx)/2.6-(cz*cz)/2.4)-.5*ex(-x*x/.5)*ex(-z*z/7);
+    var c=smax(side,(y-top)*.82,1.5);c=smax(c,-3.3-y,1.4);
+    var zz=z*.74;
+    return smin(c,mn(root(x,y,zz,-1,1.74,.5),root(x,y,zz,1,1.68,.46)),1.15);
+  }
+  function pulp(x,y){
+    var c=cone(x,y,0,-1.5,1.1,1.5,1.1,.85,.85);
+    c=smin(c,mn(cone(x,y,0,-1.7,1.5,-2.15,3.1,.55,.16),cone(x,y,0,1.7,1.5,2.15,3.1,.55,.16)),.7);
+    var l=mn(root(x,y,0,-1,.46,.1),cone(x,y,0,-1.6,.9,-1.8,-2.2,.55,.46)),r=mn(root(x,y,0,1,.46,.1),cone(x,y,0,1.6,.9,1.8,-2.2,.55,.46));
+    return smin(c,mn(l,r),.6);
+  }
+  function rbox(x,y,z,bx,by,bz,r){var a=mx(ab(x)-bx+r,0),b=mx(ab(y)-by+r,0),c=mx(ab(z)-bz+r,0);return sq(a*a+b*b+c*c)+mn(mx(ab(x)-bx,mx(ab(y)-by,ab(z)-bz)),-r)*0-r+mn(mx(ab(x)-bx+r,mx(ab(y)-by+r,ab(z)-bz+r)),0)}
+  function crest(x,z){return -2.5+.55*ss(4.2,7.5,ab(x))-.25*ss(2,5,ab(z))}
+  function bone(x,y,z){return smax(rbox(x,y+9.4,z,8.9,8.2,6.1,1.5),y-crest(x,z),.9)}
+  function gumTop(x,z){return .25+.5*ss(3.6,5.2,ab(x))-.9*ss(6,9.3,ab(x))-.35*ss(2.4,5.6,ab(z))}
+  function gum(x,y,z){return smax(smax(rbox(x,y+4,z,9.15,6,6.4,1.5),(y-gumTop(x,z))*.9,1.3),-4.9-.5*Math.cos(x*.9)-y,.9)}
+
+  /* 可重复的细胞噪声：松质骨小梁 */
+  function hs(a,b){var n=Math.sin(a*127.1+b*311.7)*43758.5453;return n-Math.floor(n)}
+  function pore(x,y){var i=Math.floor(x),j=Math.floor(y),f1=9,f2=9,p,q,d,u,v;for(p=-1;p<2;p++)for(q=-1;q<2;q++){u=i+p+.15+.7*hs(i+p,j+q)-x;v=j+q+.15+.7*hs(j+q+57,i+p)-y;d=u*u+v*v;if(d<f1){f2=f1;f1=d}else if(d<f2)f2=d}return sq(f2)-sq(f1)}
+
+  /* 曲面网格：surface nets，再在剖切面 z=0 处精确切开 */
+  function nets(F,lo,hi,h,cut){
+    var nx=Math.ceil((hi[0]-lo[0])/h)+1,ny=Math.ceil((hi[1]-lo[1])/h)+1,nz=Math.ceil((hi[2]-lo[2])/h)+1,V=new Float32Array(nx*ny*nz),i,j,k,n=0,sx=1,sy=nx,sz=nx*ny;
+    for(k=0;k<nz;k++)for(j=0;j<ny;j++)for(i=0;i<nx;i++)V[n++]=F(lo[0]+i*h,lo[1]+j*h,lo[2]+k*h);
+    var id=new Int32Array(V.length).fill(-1),P=[],T=[],E=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]],c=new Float64Array(8),e,a,b;
+    for(k=0;k<nz-1;k++)for(j=0;j<ny-1;j++)for(i=0;i<nx-1;i++){
+      n=i+j*sy+k*sz;var m=0;for(e=0;e<8;e++){c[e]=V[n+(e&1)+(e&2?sy:0)+(e&4?sz:0)];if(c[e]<0)m|=1<<e}
+      if(!m||m===255)continue;
+      var x=0,y=0,z=0,w=0;for(e=0;e<12;e++){a=E[e][0];b=E[e][1];if((c[a]<0)===(c[b]<0))continue;var t=c[a]/(c[a]-c[b]);x+=mix(a&1,b&1,t);y+=mix(a>>1&1,b>>1&1,t);z+=mix(a>>2&1,b>>2&1,t);w++}
+      id[n]=P.length/3;P.push(lo[0]+(i+x/w)*h,lo[1]+(j+y/w)*h,lo[2]+(k+z/w)*h);
+    }
+    function quad(p,q,r,s){if(p<0||q<0||r<0||s<0)return;T.push(p,q,r,p,r,s)}
+    for(k=1;k<nz-1;k++)for(j=1;j<ny-1;j++)for(i=1;i<nx-1;i++){
+      n=i+j*sy+k*sz;var s=V[n]<0;
+      if(s!==(V[n+sx]<0))quad(id[n],id[n-sy],id[n-sy-sz],id[n-sz]);
+      if(s!==(V[n+sy]<0))quad(id[n],id[n-sx],id[n-sx-sz],id[n-sz]);
+      if(s!==(V[n+sz]<0))quad(id[n],id[n-sx],id[n-sx-sy],id[n-sy]);
+    }
+    var seg=[];
+    if(cut){
+      var O=[],C={};
+      var X=function(a,b){var q=a<b?a+'_'+b:b+'_'+a;if(C[q]!=null)return C[q];var t=P[a*3+2]/(P[a*3+2]-P[b*3+2]);P.push(mix(P[a*3],P[b*3],t),mix(P[a*3+1],P[b*3+1],t),0);return C[q]=P.length/3-1};
+      for(i=0;i<T.length;i+=3){
+        var v=[T[i],T[i+1],T[i+2]],o=[],cr=[];
+        for(e=0;e<3;e++){a=v[e];b=v[(e+1)%3];var ia=P[a*3+2]<=0,ib=P[b*3+2]<=0;if(ia)o.push(a);if(ia!==ib){var xx=X(a,b);o.push(xx);cr.push(xx)}}
+        if(o.length>2)O.push(o[0],o[1],o[2]);if(o.length>3)O.push(o[0],o[2],o[3]);if(cr.length===2)seg.push(cr[0],cr[1]);
+      }
+      T=O;
+    }
+    n=P.length/3;var N=new Float32Array(n*3),d=.05;
+    for(i=0;i<n;i++){x=P[i*3];y=P[i*3+1];z=P[i*3+2];a=F(x+d,y,z)-F(x-d,y,z);b=F(x,y+d,z)-F(x,y-d,z);w=F(x,y,z+d)-F(x,y,z-d);t=1/(sq(a*a+b*b+w*w)||1);N[i*3]=a*t;N[i*3+1]=b*t;N[i*3+2]=w*t}
+    return{P:new Float32Array(P),N:N,T:new Uint32Array(T),n:n,loop:chain(seg,P)};
+  }
+  function chain(s,P){ /* 把剖切线段接成一条连续轮廓 */
+    var nb={},i,o=[],a,p=-1,n;for(i=0;i<s.length;i+=2){(nb[s[i]]=nb[s[i]]||[]).push(s[i+1]);(nb[s[i+1]]=nb[s[i+1]]||[]).push(s[i])}
+    a=s[0];while(a!=null&&o.length<s.length){o.push([P[a*3],P[a*3+1]]);n=nb[a][0]===p?nb[a][1]:nb[a][0];p=a;a=n===s[0]?null:n}
+    return o;
+  }
+  /* 实体箭头 */
+  function arrow(A,B,r,col){
+    var d=[B[0]-A[0],B[1]-A[1],B[2]-A[2]],L=sq(d[0]*d[0]+d[1]*d[1]+d[2]*d[2]),i,j,S=18;d=d.map(function(v){return v/L});
+    var u=ab(d[1])<.9?[d[2],0,-d[0]]:[1,0,0],l=sq(u[0]*u[0]+u[1]*u[1]+u[2]*u[2]);u=u.map(function(v){return v/l});
+    var w=[d[1]*u[2]-d[2]*u[1],d[2]*u[0]-d[0]*u[2],d[0]*u[1]-d[1]*u[0]],hd=mn(r*3.6,L*.55),R=[[0,0,-1],[0,r,-1],[0,r,0],[L-hd,r,0],[L-hd,r*2.3,-.8],[L-hd,r*2.3,.5],[L,.001,.5]],P=[],N=[],T=[];
+    R.forEach(function(q){for(j=0;j<S;j++){var a=j/S*6.28318,cx=Math.cos(a),sy=Math.sin(a),rad=sq(1-q[2]*q[2]);for(i=0;i<3;i++){var o=u[i]*cx+w[i]*sy;P.push(A[i]+d[i]*q[0]+o*q[1]);N.push(d[i]*q[2]+o*rad)}}});
+    for(i=0;i<R.length-1;i++)for(j=0;j<S;j++){var p=i*S+j,s=i*S+(j+1)%S;T.push(p,s,p+S,s,s+S,p+S)}
+    return{P:new Float32Array(P),N:new Float32Array(N),T:new Uint32Array(T),n:P.length/3,col:col,gloss:.35};
+  }
+
+  /* 剖面贴图：釉质、牙本质、牙髓、牙周膜、骨小梁，外加应力场 */
+  var TX={x0:-9.3,y0:1.2,S:46},TW,TH,base,mask,tex=[null,null];
+  TX.x1=9.3;TX.y1=-17.8;TX.yt=7.2;
+  function bakeBase(){
+    TW=Math.round((TX.x1-TX.x0)*TX.S);TH=Math.round((TX.yt-TX.y1)*TX.S);base=new Uint8ClampedArray(TW*TH*4);mask=new Int8Array(TW*TH);
+    var q=6,cw=Math.ceil(TW/q)+2,ch=Math.ceil(TH/q)+2,D=new Float32Array(cw*ch),U=new Float32Array(cw*ch),i,j;
+    for(j=0;j<ch;j++)for(i=0;i<cw;i++){var x=TX.x0+i*q/TX.S,y=TX.yt-j*q/TX.S;D[j*cw+i]=tooth(x,y,0);U[j*cw+i]=pulp(x,y)}
+    function bl(A,i,j){var u=i/q,v=j/q,a=u|0,b=v|0,n=b*cw+a;u-=a;v-=b;return(A[n]*(1-u)+A[n+1]*u)*(1-v)+(A[n+cw]*(1-u)+A[n+cw+1]*u)*v}
+    var row=0;
+    return function(){ /* 每次只算一小段，避免卡住页面 */
+      var t0=performance.now();
+      while(row<TH){
+        if(performance.now()-t0>9)return false;
+        for(i=0;i<TW;i++){
+          var x=TX.x0+(i+.5)/TX.S,y=TX.yt-(row+.5)/TX.S,d=bl(D,i+.5,row+.5),n=(row*TW+i)*4,r,g,b,a=0,m=0,e=.045;
+          var gx=(bl(D,mn(i+6,TW),row)-bl(D,mx(i-6,0),row))/(12/TX.S),s=clamp(gx*1.15,-1,1),dp=ss(-2.6,-4.2,y)*(1-ss(-11.6,-13.4,y)),w=.46-.15*s*dp;
+          if(d<e){
+            var p=bl(U,i+.5,row+.5),et=1.45*ss(-.5,2.6,y),gr;
+            if(p<0){gr=clamp(-p/.7,0,1);r=mix(188,232,gr);g=mix(70,118,gr);b=mix(62,104,gr);
+              var vs=ab(Math.sin(x*5.2+Math.sin(y*1.3)*1.6+y*.5));if(vs<.13&&p<-.1){r-=34;g-=44;b-=38}a=255}
+            else if(d>-et&&y>-.4){gr=clamp(-d/mx(et,.1),0,1);r=mix(214,243,gr);g=mix(225,241,gr);b=mix(234,234,gr);var st=Math.sin(x*9+d*7)*.5+.5;r-=st*5;g-=st*4;b-=st*2;if(-d>et-.07){r-=26;g-=30;b-=34}a=255}
+            else{gr=clamp(p/1.9,0,1);r=mix(226,240,gr);g=mix(186,217,gr);b=mix(136,174,gr);var tu=Math.sin((y+d*1.4)*16+x*2)*.5+.5;r-=tu*5;g-=tu*7;b-=tu*9;if(d>-.16){r-=14;g-=18;b-=20}a=255}
+            if(d>-e){a=255*clamp((e-d)/(2*e),0,1);if(y<-2)a=255}
+          }
+          if(d>=e||(a<255&&y<-2)){
+            var db=bone(x,y,0),dg=gum(x,y,0);
+            if(y<crest(x,0)+.55&&d<w&&db<.25){ /* 牙周膜 */
+              var fb=Math.sin(y*17+d*9*(s<0?-1:1)+Math.sin(y*3)*.8)*.5+.5;r=mix(232,250,fb);g=mix(196,226,fb);b=mix(188,214,fb);a=255;m=s*dp*(.42+.58*fb);
+            }else if(db<0){
+              var o=d-w,cor=mn(-db,o),f1=pore(x*1.55+y*.2,y*1.4),lt=pore(x*1.55+y*.2+.09,y*1.4-.09),k=ss(.34,.16,f1)*ss(.28,.62,cor);
+              var wall=clamp((f1-lt)*2.6,-.5,.5);r=239;g=226;b=198;
+              if(cor>.28){var hole=1-k;r=mix(r,176,hole*.86);g=mix(g,140,hole*.86);b=mix(b,98,hole*.86);r+=wall*46;g+=wall*46;b+=wall*42}
+              else{var lm=Math.sin(cor*46)*5;r+=lm;g+=lm;b+=lm}
+              a=255*clamp(-db*TX.S,0,1);m=s*dp*ex(-o/.75);
+              /* 沿骨壁的细胞：压力侧稀疏而大，张力侧成排 */
+              if(ab(s)>.55&&dp>.5){var sp=s>0?1.25:.46,cr=s>0?.26:.19,yy=y/sp,fy=(yy-Math.floor(yy)-.5)*sp,fd=o-(s>0?.04:.1),q2=(fy*fy+fd*fd)/(cr*cr);
+                if(q2<1){var c1=s>0?[206,92,78]:[92,140,206],nu=q2<.16?.72:1,hl=1+.16*(fy/cr);r=c1[0]*nu*hl;g=c1[1]*nu*hl;b=c1[2]*nu*hl;m=0;a=255}}
+            }else if(dg<0){var gd=clamp(-dg/.9,0,1);r=mix(222,238,gd);g=mix(138,168,gd);b=mix(136,160,gd);var sp2=hs((x*14)|0,(y*14)|0)*7;r-=sp2;g-=sp2;b-=sp2;a=255*clamp(-dg*TX.S,0,1)}
+            else if(d>=e)a=0;
+          }
+          base[n]=r;base[n+1]=g;base[n+2]=b;base[n+3]=a;mask[row*TW+i]=m*127;
+        }
+        row++;
+      }
+      return true;
+    };
+  }
+  /* 讲课模式：应力着色强度与压暗 */
+  var LOOK=[{p:.62,t:.62,dim:0},{p:1,t:.1,dim:.42},{p:.1,t:1,dim:.42},{p:.5,t:.5,dim:.22}];
+  function bakeLook(q){
+    var L=LOOK[q],N=TW*TH,o=new Uint8ClampedArray(N*4),i,n,r,g,b,m,l,k;
+    for(i=0,n=0;i<N;i++,n+=4){
+      r=base[n];g=base[n+1];b=base[n+2];m=mask[i]/127;
+      if(L.dim){l=(r*.35+g*.5+b*.15);k=L.dim*(1-mn(1,ab(m)*1.6));r=mix(r,l*.55+112,k);g=mix(g,l*.55+114,k);b=mix(b,l*.55+115,k)}
+      if(m>0){k=mn(1,m*1.08)*L.p;r=mix(r,222,k);g=mix(g,74,k);b=mix(b,54,k)}
+      else if(m<0){k=mn(1,-m)*L.t;r=mix(r,66,k);g=mix(g,128,k);b=mix(b,216,k)}
+      o[n]=r;o[n+1]=g;o[n+2]=b;o[n+3]=base[n+3];
+    }
+    var w=TW>>1,h=TH>>1,s=new Uint8ClampedArray(w*h*4),x,y,c,d=TW*4;
+    for(y=0;y<h;y++)for(x=0;x<w;x++){n=(y*2*TW+x*2)*4;for(c=0;c<4;c++)s[(y*w+x)*4+c]=(o[n+c]+o[n+4+c]+o[n+d+c]+o[n+d+4+c])>>2}
+    tex=[{d:o,w:TW,h:TH,s:TX.S},{d:s,w:w,h:h,s:TX.S/2}];
+    tint(q);
+  }
+
+  /* 场景 */
+  var MT,MB,MG,MA,AR,ready=false,mode=0;
+  function paint(M,fn){M.C=new Float32Array(M.n*4);for(var i=0;i<M.n;i++){var c=fn(M.P[i*3],M.P[i*3+1],M.P[i*3+2],M.N[i*3]);M.C.set(c,i*4)}}
+  function tint(q){
+    var L=LOOK[q];
+    paint(MT,function(x,y,z,nx){var k=ss(-.5,.35,y),r=mix(228,240,k),gg=mix(204,238,k),b=mix(160,229,k),dp=ss(-2.4,-4,y)*(1-ss(-11.6,-13.4,y)),m=clamp(nx*1.1,-1,1)*dp,w=m>0?m*L.p*.75:-m*L.t*.75;return m>0?[mix(r,222,w),mix(gg,84,w),mix(b,62,w),1]:[mix(r,74,w),mix(gg,132,w),mix(b,214,w),1]});
+    paint(MB,function(x,y,z){var f=pore(x*1.1+z*.9,y*1.1+z*.5),k=.8+.2*ss(.06,.3,f);return[240*k,226*k,196*k,.78]});
+    paint(MG,function(x,y,z){var k=.96+.04*hs((x*9)|0,(y*9+z*7)|0);return[230*k,152*k,148*k,.8]});
+  }
+  var AC=[27,95,217],RC=[214,62,44],TC=[58,124,214];
+  /* 分步构建，步与步之间让出主线程 */
+  var BUILD=[function(){
+    MT=nets(tooth,[-6,-14,-5.4],[6,7.6,.7],.3,true);MT.gloss=.5;},function(){
+    MB=nets(bone,[-9.6,-18.4,-6.8],[9.6,-1,.9],.55,true);MB.gloss=.08;},function(){
+    MG=nets(gum,[-9.8,-6.6,-7.1],[9.8,1.8,.9],.45,true);MG.gloss=.3;},function(){
+    var sh=function(x,y,z){return smax(tooth(x,y,z)-.42,(.55+.3*Math.cos(x*1.1)-y)*.9,.25)};
+    MA=nets(sh,[-6.2,-.6,-5.9],[6.2,7.9,5.9],.42,false);
+    /* 去掉套筒底面，只留膜片外壁 */
+    var k=[];for(var i=0;i<MA.T.length;i+=3){var a=MA.T[i],b=MA.T[i+1],c=MA.T[i+2];if(MA.N[a*3+1]+MA.N[b*3+1]+MA.N[c*3+1]>-1.9)k.push(a,b,c)}MA.T=new Uint32Array(k);MA.glass=1;paint(MA,function(){return[206,224,240,1]});
+    },function(){
+    var push=[arrow([-9.6,3.3,.2],[-5.55,3.3,.2],.3,AC)],mv=arrow([-2.2,8.9,0],[2.4,8.9,0],.16,[222,225,230]);
+    AR=[push.concat(mv),
+      [arrow([4.15,-5.2,.5],[6.6,-5.2,.5],.19,RC),arrow([4.5,-7.6,.5],[6.9,-7.6,.5],.19,RC),arrow([4.35,-9.9,.5],[6.5,-9.9,.5],.16,RC)],
+      [arrow([-6.6,-5.2,.5],[-4.3,-5.2,.5],.19,TC),arrow([-6.9,-7.6,.5],[-4.6,-7.6,.5],.19,TC),arrow([-6.5,-9.9,.5],[-4.4,-9.9,.5],.16,TC)],
+      [arrow([-10,4.5,-1.6],[-5.5,4.5,-1.6],.27,AC),arrow([-10,3.2,1.2],[-5.65,3.2,1.2],.3,AC),arrow([-9.4,1.7,-.4],[-5.35,1.7,-.4],.23,AC),mv]];
+    AR.forEach(function(l){l.forEach(function(m){paint(m,function(){return[m.col[0],m.col[1],m.col[2],1]})})});
+  }];
+
+  /* 光栅：三层缓冲（实体、半透明骨与龈、膜片），逐顶点光照 */
+  var W=0,H=0,dpr=1,B=null,off=document.createElement('canvas'),og=off.getContext('2d'),FOV=62,Rm=[],cam,tgt,vel=[0,0];
+  var VIEW=[{yaw:-.5,pit:.24,z:1,x:0,y:-4.3},{yaw:-.3,pit:.12,z:1.95,x:4.3,y:-7.2},{yaw:.3,pit:.12,z:1.95,x:-4.3,y:-7.2},{yaw:-.62,pit:.34,z:1.42,x:-1.6,y:1.6}];
+  function buf(w,h){if(B&&B.w===w&&B.h===h)return;off.width=w;off.height=h;B={w:w,h:h,im:og.createImageData(w,h),z:[0,1,2].map(function(){return new Float32Array(w*h)}),c:[0,1,2].map(function(){return new Uint32Array(w*h)})}}
+  function mat(c){var a=Math.cos(c.yaw),b=Math.sin(c.yaw),p=Math.cos(c.pit),q=Math.sin(c.pit);Rm=[a,0,b,b*q,p,-a*q,-b*p,q,a*p]}
+  function proj(x,y,z,c,S,cx,cy){x-=c.x;y-=c.y;z+=1.2;var R=Rm,X=R[0]*x+R[1]*y+R[2]*z,Y=R[3]*x+R[4]*y+R[5]*z,Z=R[6]*x+R[7]*y+R[8]*z,k=S*FOV/(FOV-Z);return[cx+X*k,cy-Y*k,Z]}
+  var sxy=new Float32Array(0),scol;
+  function draw(M,c,S,cx,cy,ly){
+    var n=M.n,P=M.P,N=M.N,C=M.C,R=Rm,i,j,w=B.w,h=B.h,zb=B.z[ly],cb=B.c[ly],gl=M.glass,gs=M.gloss||0;
+    if(sxy.length<n*4){sxy=new Float32Array(n*4);scol=new Float32Array(n*4)}
+    for(i=0;i<n;i++){
+      var x=P[i*3]-c.x,y=P[i*3+1]-c.y,z=P[i*3+2]+1.2,Z=R[6]*x+R[7]*y+R[8]*z,k=S*FOV/(FOV-Z);
+      sxy[i*4]=cx+(R[0]*x+R[1]*y+R[2]*z)*k;sxy[i*4+1]=cy-(R[3]*x+R[4]*y+R[5]*z)*k;sxy[i*4+2]=Z;
+      var nx=N[i*3],ny=N[i*3+1],nz=N[i*3+2],a=R[0]*nx+R[1]*ny+R[2]*nz,b=R[3]*nx+R[4]*ny+R[5]*nz,d=R[6]*nx+R[7]*ny+R[8]*nz;
+      sxy[i*4+3]=d;
+      var kd=mx(0,-.5*a+.64*b+.58*d),fl=mx(0,.8*a-.1*b+.45*d),sk=.5+.5*b,hh=mx(0,-.28*a+.36*b+.89*d),sp=Math.pow(hh,gl?70:34),r,g,bb,al;
+      if(gl){var fr=1-ab(d);fr=fr*fr;var s2=Math.pow(mx(0,.5*a+.2*b+.84*d),90);al=.1+.8*fr+.9*sp+.45*s2;r=176+79*sp+30*s2;g=203+52*sp+24*s2;bb=228+27*sp;al=mn(.94,al)}
+      else{var lt=.63+.36*kd+.1*sk,wr=fl*.14,e=sp*gs*150;r=C[i*4]*(lt+wr)+e;g=C[i*4+1]*(lt+wr*.93)+e;bb=C[i*4+2]*(lt+.03+wr*.8)+e;al=C[i*4+3];if(al<1){var f2=1-mx(0,d);al=mn(.97,al+.3*f2*f2)}}
+      scol[i*4]=mn(255,r);scol[i*4+1]=mn(255,g);scol[i*4+2]=mn(255,bb);scol[i*4+3]=al*255;
+    }
+    var T=M.T;
+    for(i=0;i<T.length;i+=3){
+      var p=T[i]*4,q=T[i+1]*4,s=T[i+2]*4;
+      if(!gl&&sxy[p+3]<-.02&&sxy[q+3]<-.02&&sxy[s+3]<-.02)continue;
+      var x0=sxy[p],y0=sxy[p+1],x1=sxy[q],y1=sxy[q+1],x2=sxy[s],y2=sxy[s+1],A=(x1-x0)*(y2-y0)-(x2-x0)*(y1-y0);if(!A)continue;
+      var ya=mx(0,Math.ceil(mn(y0,y1,y2)-.5)),yb=mn(h-1,Math.floor(mx(y0,y1,y2)-.5)),xa=mx(0,Math.ceil(mn(x0,x1,x2)-.5)),xb=mn(w-1,Math.floor(mx(x0,x1,x2)-.5));if(ya>yb||xa>xb)continue;
+      var I=1/A,ux=(y2-y0)*I,uy=-(x2-x0)*I,vx=-(y1-y0)*I,vy=(x1-x0)*I,z0=sxy[p+2],dz1=sxy[q+2]-z0,dz2=sxy[s+2]-z0;
+      var r0=scol[p],g0=scol[p+1],b0=scol[p+2],a0=scol[p+3],r1=scol[q]-r0,g1=scol[q+1]-g0,b1=scol[q+2]-b0,a1=scol[q+3]-a0,r2=scol[s]-r0,g2=scol[s+1]-g0,b2=scol[s+2]-b0,a2=scol[s+3]-a0;
+      for(j=ya;j<=yb;j++){
+        var fx=xa+.5-x0,fy=j+.5-y0,u=fx*ux+fy*uy,v=fx*vx+fy*vy,o=j*w+xa;
+        for(var l=xa;l<=xb;l++,o++,u+=ux,v+=vx){
+          if(u<-1e-4||v<-1e-4||u+v>1.0001)continue;
+          var zz=z0+u*dz1+v*dz2;if(zz<=zb[o])continue;zb[o]=zz;
+          cb[o]=(r0+u*r1+v*r2)&255|((g0+u*g1+v*g2)&255)<<8|((b0+u*b1+v*b2)&255)<<16|((a0+u*a1+v*a2)&255)<<24;
+        }
+      }
+    }
+  }
+  function cap(c,S,cx,cy){ /* 剖面平面：逐像素求交取贴图 */
+    var w=B.w,h=B.h,zb=B.z[0],cb=B.c[0],R=Rm,f=FOV,px=S*f/(f),t=tex[S*c.z>tex[1].s*1.15?0:1],D=t.d,tw=t.w,th=t.h,ts=t.s,q=[[TX.x0,TX.yt],[TX.x1,TX.yt],[TX.x0,TX.y1],[TX.x1,TX.y1]].map(function(v){return proj(v[0],v[1],0,c,S,cx,cy)});
+    var xs=q.map(function(v){return v[0]}),ys=q.map(function(v){return v[1]}),xa=mx(0,Math.floor(mn.apply(0,xs))),xb=mn(w-1,Math.ceil(mx.apply(0,xs))),ya=mx(0,Math.floor(mn.apply(0,ys))),yb=mn(h-1,Math.ceil(mx.apply(0,ys))),front=R[8]>0,lum=front?mix(.8,1.02,clamp(R[8]*1.25-.2,0,1)):.72;
+    for(var j=ya;j<=yb;j++)for(var i=xa,o=j*w+xa;i<=xb;i++,o++){
+      var X=(i+.5-cx)/S,Y=(cy-j-.5)/S,k=1.2,a=f*R[0]+X*R[6],b=f*R[1]+X*R[7],e=f*R[3]+Y*R[6],d=f*R[4]+Y*R[7],p=X*f-k*(f*R[2]+X*R[8]),q2=Y*f-k*(f*R[5]+Y*R[8]),dt=a*d-b*e;if(ab(dt)<1e-6)continue;
+      var u=(p*d-b*q2)/dt,v=(a*q2-e*p)/dt,zz=R[6]*u+R[7]*v+R[8]*k;if(zz<=zb[o]-.02)continue;
+      var fx=(u+c.x-TX.x0)*ts-.5,fy=(TX.yt-v-c.y)*ts-.5,ix=fx|0,iy=fy|0;if(fx<0||fy<0||ix>=tw-1||iy>=th-1)continue;
+      fx-=ix;fy-=iy;var n=(iy*tw+ix)*4,n2=n+tw*4,A=(1-fx)*(1-fy),BB=fx*(1-fy),C=(1-fx)*fy,E=fx*fy,al=D[n+3]*A+D[n+7]*BB+D[n2+3]*C+D[n2+7]*E;if(al<128)continue;
+      var r=(D[n]*A+D[n+4]*BB+D[n2]*C+D[n2+4]*E)*lum,g=(D[n+1]*A+D[n+5]*BB+D[n2+1]*C+D[n2+5]*E)*lum,bb=(D[n+2]*A+D[n+6]*BB+D[n2+2]*C+D[n2+6]*E)*lum;
+      zb[o]=zz;cb[o]=(r>255?255:r)|(g>255?255:g)<<8|(bb>255?255:bb)<<16|255<<24;
+    }
+  }
+  function scale(){return mn(W/25.5,H/33)}
+  var stat={ms:0,frames:0,rs:1,hi:false};
+  function render(q,hi){
+    var t0=performance.now(),w=Math.round(W*q),h=Math.round(H*q);buf(w,h);
+    for(var l=0;l<3;l++){B.z[l].fill(-1e9);B.c[l].fill(0)}
+    var c=cam,S=scale()*q*c.z,cx=w/2,cy=h/2+(c.z<1.1?h*low():0);mat(c);
+    draw(MT,c,S,cx,cy,0);AR[mode].forEach(function(m){draw(m,c,S,cx,cy,0)});cap({x:c.x,y:c.y,z:1},S,cx,cy);
+    draw(MB,c,S,cx,cy,1);draw(MG,c,S,cx,cy,1);draw(MA,c,S,cx,cy,2);
+    var out=new Uint32Array(B.im.data.buffer),c0=B.c[0],c1=B.c[1],c2=B.c[2],z0=B.z[0],z1=B.z[1],z2=B.z[2],n=w*h,i;
+    for(i=0;i<n;i++){
+      var p=c0[i],s=c1[i],zt=z0[i];
+      if(s&&z1[i]>zt)p=over(p,s);
+      s=c2[i];if(s&&z2[i]>zt)p=over(p,s);
+      out[i]=p;
+    }
+    og.putImageData(B.im,0,0);
+    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+    g.setTransform(dpr,0,0,dpr,0,0);
+    var sc=scale()*c.z,b0=proj(0,-18.2,-2,c,sc,W/2,cyc()),rg=g.createRadialGradient(0,0,0,0,0,1);
+    rg.addColorStop(0,'rgba(40,46,52,.34)');rg.addColorStop(1,'rgba(40,46,52,0)');g.save();g.translate(b0[0],b0[1]);g.scale(sc*11.5,sc*(1.5+3*ab(Math.sin(c.pit))));g.fillStyle=rg;g.fillRect(-1,-1,2,2);g.restore();
+    g.drawImage(off,0,0,W,H);
+    overlay(c,sc);place(c,sc);
+    stat.ms=performance.now()-t0;stat.frames++;stat.hi=!!hi;
+  }
+  function over(d,s){
+    var sa=(s>>>24)/255,da=(d>>>24)/255,a=sa+da*(1-sa),k=a?sa/a:0,r=(d&255)+((s&255)-(d&255))*k,g=(d>>8&255)+((s>>8&255)-(d>>8&255))*k,b=(d>>16&255)+((s>>16&255)-(d>>16&255))*k;
+    return(r|g<<8|b<<16|(a*255)<<24)>>>0;
+  }
+  function cyc(){return H/2+(cam.z<1.1?H*low():0)}
+  function low(){return W<420?.045:.02}
+  function overlay(c,sc){
+    if(Rm[8]<.05)return;var cy=cyc(),p,i,s=MT.loop;
+    if(mode===3){ /* 下一步牙位：位移放大示意 */
+      g.lineWidth=1.6;g.strokeStyle='rgba(27,95,217,.9)';g.beginPath();
+      for(i=0;i<s.length;i++){p=proj(s[i][0]+.7,s[i][1],.05,c,sc,W/2,cy);g.lineTo(p[0],p[1])}
+      g.closePath();g.setLineDash([7,5]);g.stroke();g.setLineDash([]);
+    }
+    if(mode===0||mode===3){p=proj(.1,9.55,0,c,sc,W/2,cy);g.font='600 13px -apple-system,"PingFang SC",sans-serif';g.textAlign='center';g.fillStyle='#eef1f4';g.fillText('示例位移 0.25 mm',p[0],p[1])}
+  }
+
+  /* 标号热点与教案 */
+  var HS=[
+    {p:[-3.1,7,.3],l:1,n:'矫治器施力',en:'Aligner force',zh:'在这个模型中，矫治器与牙冠位置相差约 0.25 mm。膜片发生弹性形变，对牙冠施力。',e:'In this example, a 0.25 mm offset causes the aligner to flex and exert force on the crown.',a:'先让学员指出力作用在牙冠哪一侧，再推断牙根往哪边走。'},
+    {p:[4.5,-6.4,.1],n:'压力侧',en:'Pressure side · resorption',zh:'牙根前移，前方牙周膜受压变窄，释放 PGE₂ 与 RANKL，招募破骨细胞，骨壁被逐步吸收，为牙根让出空间。',e:'The compressed ligament releases PGE₂ and RANKL, recruiting osteoclasts that resorb the bone wall ahead of the root.',a:'为什么要用轻力？力过大会阻断微循环，出现玻璃样变，移动反而变慢。'},
+    {p:[-4.4,-6.4,.1],l:1,n:'张力侧',en:'Tension side · deposition',zh:'后方牙周膜纤维被牵拉展宽，成骨细胞沿骨壁排列，分泌类骨质，随后矿化成新骨。',e:'Stretched ligament fibres stimulate osteoblasts, which lay down osteoid that later mineralises into new bone.',a:'对照 2 号点：同一颗牙，两侧同时发生相反的过程。'},
+    {p:[7.1,-13,.1],n:'牙槽骨改建',en:'Coupled remodeling',zh:'牙齿受力后，牙周膜把机械刺激传递给周围组织。骨吸收和新骨形成共同改变牙槽骨的形态。',e:'The ligament transmits mechanical signals. Bone resorption and formation reshape the socket as the tooth moves.',a:'旋转模型，找出牙根的受压侧和受拉侧。'}
+  ],hb=[],pick=-1;
+  HS.forEach(function(h,i){var b=document.createElement('button'),n=document.createElement('b'),s=document.createElement('span');b.type='button';b.className='hs'+(h.l?' l':'');n.textContent=i+1;s.textContent=h.n;b.setAttribute('aria-label','标号 '+(i+1)+'，'+h.n);b.appendChild(n);b.appendChild(s);b.hidden=true;b.addEventListener('click',function(){choose(i)});box.appendChild(b);hb.push(b)});
+  function choose(i){
+    pick=i;hb.forEach(function(b,j){b.setAttribute('aria-pressed',j===i)});var h=HS[i],t=$('teach');t.innerHTML='<h3><span class="num"></span><em lang="en"></em></h3><p></p><p class="en" lang="en"></p><p class="ask"><b>课堂提问</b>　<span></span></p>';
+    t.querySelector('h3 span').textContent=(i+1)+'　'+h.n;t.querySelector('em').textContent=h.en;var p=t.querySelectorAll('p');p[0].textContent=h.zh;p[1].textContent=h.e;t.querySelector('.ask span').textContent=h.a;
+  }
+  function place(c,sc){var cy=cyc(),f=Rm[8]>.08;HS.forEach(function(h,i){var p=proj(h.p[0],h.p[1],h.p[2],c,sc,W/2,cy),o=p[0]<10||p[0]>W-10||p[1]<30||p[1]>H-14;hb[i].style.transform='translate('+p[0].toFixed(1)+'px,'+p[1].toFixed(1)+'px)';hb[i].style.opacity=f?1:.38;hb[i].hidden=o})}
+
+  /* 循环：拖拽有惯性，松手后衰减，静止补一帧高清后休眠 */
+  var raf=0,last=0,seen=false,drag=null,fly=false,rs=1,tm=0,slow=0;
+  function frame(now){
+    raf=0;if(!ready||!seen||document.hidden||$('p0').hidden)return;
+    var dt=clamp((now-last)/1000,.001,.034),k;last=now;
+    if(!drag){
+      if(fly){k=1-ex(-dt*13);var r=0;['yaw','pit','z','x','y'].forEach(function(a){var d=tgt[a]-cam[a];cam[a]+=d*k;r=mx(r,ab(d))});if(r<.004){Object.assign(cam,tgt);fly=false}}
+      else{cam.yaw+=vel[0]*dt;cam.pit=clamp(cam.pit+vel[1]*dt,-.9,1.15);k=ex(-dt*4.2);vel[0]*=k;vel[1]*=k;if(ab(vel[0])+ab(vel[1])<.03)vel=[0,0]}
+    }
+    render(rs);
+    if(stat.ms>12){if(++slow>2&&rs>.45){rs=mx(.45,rs-.14);slow=0}}else slow=0;
+    if(drag?drag.mv:fly||vel[0]||vel[1]){if(drag)drag.mv=false;raf=requestAnimationFrame(frame)}else settle();
+  }
+  function kick(){clearTimeout(tm);if(!raf&&ready&&seen&&!document.hidden){last=performance.now()-16;raf=requestAnimationFrame(frame)}}
+  function settle(){clearTimeout(tm);tm=setTimeout(function(){if(raf||!ready||!seen||!W||document.hidden||$('p0').hidden)return;render(mn(dpr>1.4?2.7:2,sq(2400000/(W*H))),true)},110)}
+  function goTo(v){tgt=Object.assign({},v);var d=tgt.yaw-cam.yaw;cam.yaw+=Math.round(d/6.28318)*6.28318;vel=[0,0];if(rm.matches){Object.assign(cam,tgt);fly=false;if(ready&&seen)settle()}else{fly=true;kick()}}
+  var MH=[3,1,2,0];
+  function setMode(n){mode=n;choose(MH[n]);if(ready)bakeLook(n);goTo(VIEW[n])}
+  var mark=seg('md','aria-checked',setMode);
+  $('rv').addEventListener('click',function(){goTo(VIEW[mode])});
+  box.addEventListener('pointerdown',function(e){if(e.button||e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId,touch:e.pointerType!=='mouse'};fly=false;vel=[0,0];box.setPointerCapture(e.pointerId);box.classList.add('drag')});
+  box.addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id)return;var n=performance.now(),dx=(e.clientX-drag.x)*.0085,dy=(e.clientY-drag.y)*.0065,dt=mx(.006,(n-drag.t)/1000);cam.yaw+=dx;cam.pit=clamp(cam.pit+dy,-.9,1.15);vel[0]=mix(vel[0],clamp(dx/dt,-9,9),.5);vel[1]=mix(vel[1],clamp(dy/dt,-5,5),.5);drag.x=e.clientX;drag.y=e.clientY;drag.t=n;drag.mv=true;kick()});
+  function up(e){if(!drag||e.pointerId!==drag.id)return;if(performance.now()-drag.t>70||rm.matches)vel=[0,0];drag=null;box.classList.remove('drag');kick()}
+  box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+  cv.addEventListener('keydown',function(e){var d={ArrowLeft:[-.2,0],ArrowRight:[.2,0],ArrowUp:[0,-.14],ArrowDown:[0,.14]}[e.key];if(!d)return;e.preventDefault();var b=fly?tgt:cam;goTo(Object.assign({},b,{yaw:b.yaw+d[0],pit:clamp(b.pit+d[1],-.9,1.15)}))});
+  function size(){var r=box.getBoundingClientRect();if(!r.width)return;W=box.clientWidth;H=box.clientHeight;dpr=mn(2,window.devicePixelRatio||1);var a=Math.round(W*dpr),b=Math.round(H*dpr);if(cv.width!==a||cv.height!==b){cv.width=a;cv.height=b;if(ready&&!seen)render(rs)}if(ready&&seen)render(rs),settle()}
+  new ResizeObserver(size).observe(box);
+
+  cam=Object.assign({},VIEW[0]);tgt=VIEW[0];
+  var started=false;
+  function start(){
+    if(started)return;started=true;
+    setTimeout(function(){
+      var next=null,k=0;
+      (function go(){var t0=performance.now();if(k<BUILD.length){BUILD[k++]();stat.build=mx(stat.build||0,performance.now()-t0);setTimeout(go,16);return}if(!next)next=bakeBase();if(!next()){setTimeout(go,4);return}
+        bakeLook(mode);ready=true;$('load').hidden=true;
+        if(!rm.matches&&mode===0){cam.yaw=-1.35;cam.pit=.5;cam.z=.86}size();goTo(VIEW[mode]);if(!seen)raf=0;
+      })();
+    },30);
+  }
+  new IntersectionObserver(function(es){seen=es[es.length-1].isIntersecting;if(seen){start();kick()}else{if(raf)cancelAnimationFrame(raf);raf=0;clearTimeout(tm);vel=[0,0]}},{rootMargin:'0px'}).observe(box);
+  new IntersectionObserver(function(es,o){if(es[es.length-1].isIntersecting){o.disconnect();start()}},{rootMargin:'700px'}).observe(box);
+  document.addEventListener('visibilitychange',function(){if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0}else kick()});
+  choose(MH[0]);
+  window.__m3={wake:function(){size();kick()},state:function(){return{ready:ready,seen:seen,running:!!raf,mode:mode,pick:pick,yaw:cam.yaw,pit:cam.pit,ms:stat.ms,build:stat.build,frames:stat.frames,hi:stat.hi,rs:rs,tris:ready?(MT.T.length+MB.T.length+MG.T.length+MA.T.length)/3:0}}};
+})();
+})();
+</script>
+</body>
+</html>
