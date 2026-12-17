@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FOCH 范海龙 · 前线部署策略师</title>
-<meta name="description" content="FOCH 范海龙 · 两个开源项目与一堂 3D 互动课。查看销售 AI 的 72 轮合规评测，试算中小企业 AI 投入回报，旋转正畸教学模型。">
+<title>foch · 前线部署策略师</title>
+<meta name="description" content="foch · 两个开源项目与一堂 3D 互动课。查看销售 AI 的 72 轮合规评测，试算中小企业 AI 投入回报，旋转正畸教学模型。">
 <link rel="canonical" href="https://ffoch5720-commits.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="FOCH 范海龙 · 前线部署策略师">
-<meta property="og:description" content="FOCH 范海龙 · 两个开源项目与一堂 3D 互动课。查看销售 AI 的 72 轮合规评测，试算中小企业 AI 投入回报，旋转正畸教学模型。">
+<meta property="og:title" content="foch · 前线部署策略师">
+<meta property="og:description" content="foch · 两个开源项目与一堂 3D 互动课。查看销售 AI 的 72 轮合规评测，试算中小企业 AI 投入回报，旋转正畸教学模型。">
 <meta property="og:url" content="https://ffoch5720-commits.github.io/">
 <meta property="og:image" content="https://ffoch5720-commits.github.io/assets/cover.jpg">
-<meta property="og:image:alt" content="FOCH 范海龙的交互作品集">
+<meta property="og:image:alt" content="foch 的交互作品集">
 <link rel="preload" as="image" href="assets/noir-v5/act1_poster.webp">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/site.css">
@@ -149,7 +149,7 @@ a:hover .arrow{transform:translateX(4px)}
 <body>
 <header class="top">
   <div class="rail wrap">
-    <a class="brand" href="index.html" aria-label="FOCH 范海龙，返回首页">FOCH</a>
+    <a class="brand" href="index.html" aria-label="foch，返回首页">FOCH</a>
     <nav aria-label="主导航">
       <a href="index.html#work" aria-current="page">WORK</a>
       <a href="bench.html">合规评测</a>
@@ -190,7 +190,7 @@ a:hover .arrow{transform:translateX(4px)}
 </div>
 <section class="wrap" id="work">
   <div class="kicker">03 — PRACTICE / FOCH</div>
-  <h2 class="statement">我是 FOCH 范海龙，前线部署策略师。<span>八年高客单销售与培训实战，用跨模型双盲评测、确定性算账与 3D 交互，把企业 AI 从概念演示推向真账验收。</span></h2>
+  <h2 class="statement">我是 foch，前线部署策略师。<span>八年高客单销售与培训实战，用跨模型双盲评测、确定性算账与 3D 交互，把企业 AI 从概念演示推向真账验收。</span></h2>
   <div class="projects">
     <article>
       <div class="micro">01 / COMPLIANCE BENCH</div>
@@ -257,37 +257,28 @@ a:hover .arrow{transform:translateX(4px)}
   // 只允许一次未完成的 seek。视频忙时保留最新目标，完成后再取样。
   function track(id){
     const video=document.getElementById(id);
-    function loadVideo(){
-      if(reduced.matches || video.hasAttribute('src'))return;
-      video.src=video.dataset.src;
-    }
-    if(id==='v1'){
-      reduced.addEventListener('change',loadVideo);
-      loadVideo();
-    }
-    video.addEventListener('loadedmetadata',schedule);
-    // 静态托管不支持范围请求时，使用已缓存的视频数据定位。
-    let localizing=false;
-    async function prepare(){
-      if(video.readyState<2||localizing||reduced.matches)return;
-      if(Number.isFinite(video.duration)&&video.duration>0&&video.seekable.length&&video.seekable.end(video.seekable.length-1)>=video.duration-.15){
-        schedule();
-        return;
-      }
-      if(!/^https?:/.test(video.src))return;
-      localizing=true;
+    // 连续跳帧会使远程范围请求频繁中止。每幕只下载一次，再在本地定位。
+    let loading=false, failed=false;
+    async function loadVideo(){
+      if(loading || failed || reduced.matches || video.hasAttribute('src'))return;
+      loading=true;
       try{
-        const response=await fetch(video.src);
-        if(!response.ok)return;
-        video.src=URL.createObjectURL(await response.blob());
+        const src=video.dataset.src;
+        if(location.protocol==='file:'){
+          video.src=src;
+        }else{
+          const response=await fetch(src);
+          if(!response.ok)throw new Error('Film unavailable');
+          const file=await response.blob();
+          video.src=URL.createObjectURL(file);
+        }
       }catch{
-        // 网络中断时保留同一构图的海报。
+        failed=true;
         video.classList.remove('ready');
-      }finally{localizing=false}
+      }finally{loading=false}
     }
-    video.addEventListener('loadeddata',prepare);
-    reduced.addEventListener('change',prepare);
-    prepare();
+    video.addEventListener('loadeddata',schedule);
+    window.addEventListener('online',()=>{failed=false;schedule()});
     // 连续拖动时也在第一个已完成的目标帧上揭开海报，无需等指针静止。
     video.addEventListener('seeked',()=>{
       if(video.readyState>=2&&!video.error)video.classList.add('ready');
@@ -296,7 +287,7 @@ a:hover .arrow{transform:translateX(4px)}
     video.addEventListener('error',()=>video.classList.remove('ready'));
     return progress=>{
       loadVideo();
-      if(localizing||!Number.isFinite(video.duration)||video.error||video.seeking)return;
+      if(loading||!Number.isFinite(video.duration)||video.error||video.seeking)return;
       if(!video.seekable.length||!video.seekable.end(video.seekable.length-1))return;
       const time=Math.min(progress*video.duration,video.duration-1/48);
       if(Math.abs(video.currentTime-time)>.001){
