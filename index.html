@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>foch · 前线部署策略师</title>
-<meta name="description" content="foch · 两个开源项目与一堂 3D 互动课。查看销售 AI 的 7 款模型 251 轮合规评测，试算中小企业 AI 投入回报，旋转正畸教学模型。">
+<meta name="description" content="范海龙（foch）· 销售 AI 251 轮合规评测与防踩雷交互台、15–100 人民企 AI 分诊与算账沙盒、多器官解剖病理与正畸 3D 交互教学台。">
 <link rel="canonical" href="https://ffoch5720-commits.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="foch · 前线部署策略师">
-<meta property="og:description" content="foch · 两个开源项目与一堂 3D 互动课。查看销售 AI 的 7 款模型 251 轮合规评测，试算中小企业 AI 投入回报，旋转正畸教学模型。">
+<meta property="og:description" content="范海龙（foch）· 两个开源项目与一堂 3D 互动课。查看 251 轮销售 AI 合规评测，试算中小企业 AI 投入回报，探索六组器官模型和正畸力学。">
 <meta property="og:url" content="https://ffoch5720-commits.github.io/">
 <meta property="og:image" content="https://ffoch5720-commits.github.io/assets/cover.jpg">
 <meta property="og:image:alt" content="foch 的交互作品集">
@@ -48,19 +48,18 @@ a:hover .arrow{transform:translateX(4px)}
 .beat.one{bottom:14%}
 .beat.two{top:52%}
 .beat p{font-size:clamp(28px,3.55vw,72px);line-height:1.08;letter-spacing:-.04em;color:var(--ink);margin-top:16px;font-weight:200}
-.beat.two p{font-size:clamp(22px,2.1vw,48px)}
+.beat.two p{font-size:clamp(22px,2.1vw,48px);line-height:1.34}
 @media(min-width:1051px){
- .beat.two{max-width:23vw}
- .beat.two p{line-height:1.28;text-wrap:balance}
- .beat.two p span{white-space:nowrap}
+ .beat.two{top:48%}
 }
 #work{min-height:var(--screen-h);display:flex;flex-direction:column;justify-content:center;padding-block:clamp(100px,9vw,162px) 68px}
-.statement{font-size:clamp(36px,4.36vw,88px);line-height:1.08;font-weight:200;text-wrap:balance;margin:32px 0 clamp(58px,7vw,124px)}
+.statement{font-size:clamp(36px,4.36vw,88px);line-height:1.08;font-weight:200;text-wrap:balance;word-break:normal;margin:32px 0 clamp(58px,7vw,124px)}
 .statement span{color:rgba(255,255,255,.52)}
 .projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw;border-top:1px solid rgba(255,255,255,.12);padding-top:36px}
 .projects article{position:relative;display:flex;flex-direction:column;align-items:flex-start}
 .projects h3{margin:28px 0 15px;font-size:clamp(22px,2.27vw,46px);overflow-wrap:anywhere;line-height:1.08}
 .projects p{font-size:14px;margin-bottom:26px}
+.projects p span{display:inline-block}
 .links{display:flex;gap:20px;align-items:center;margin-top:auto;flex-wrap:wrap}
 .links a{padding:10px 0}
 .links a:first-child{font:300 14px var(--display);letter-spacing:.04em}
@@ -163,7 +162,8 @@ a:hover .arrow{transform:translateX(4px)}
       <a href="index.html#work" aria-current="page">WORK</a>
       <a href="bench.html">合规评测</a>
       <a href="playbook.html">增能手册</a>
-      <a href="anatomy-demo/index.html">3D 正畸</a>
+      <a href="anatomy-demo/index.html">3D 解剖</a>
+      <a href="resume.html">简历</a>
       <button class="copy" aria-label="CONTACT 复制邮箱">CONTACT</button>
     </nav>
   </div>
@@ -181,7 +181,7 @@ a:hover .arrow{transform:translateX(4px)}
       <h1>Deploying<br>Real AI</h1>
       <p>让企业 AI，从演示走向真账验收</p>
     </div>
-    <p class="bio">八年高客单销售与培训一线实战。<br>医疗销售合规评测、中小企业 AI 增能，<br>以及交互式 3D 正畸教学。</p>
+    <p class="bio">八年高客单销售与培训一线实战。<br>医疗销售合规评测、中小企业 AI 增能，<br>以及交互式 3D 解剖教学。</p>
     <div class="explore">
       <span class="micro"><span class="move">MOVE CURSOR TO ROTATE</span><span class="drag">DRAG HORIZONTALLY</span></span>
       <a class="btn" href="#lift">EXPLORE WORK <span class="arrow">→</span></a>
@@ -193,31 +193,31 @@ a:hover .arrow{transform:translateX(4px)}
       <video class="movie" id="v2" data-src="assets/noir-v5/act2_scroll.mp4" poster="assets/noir-v5/act1_poster.webp" muted playsinline preload="auto" aria-hidden="true"></video>
       <div class="shade"></div>
       <div class="beat one"><div class="micro">01 / FROM DEMO TO VERIFICATION</div><p>打破静态演示的重力</p></div>
-      <div class="beat two"><div class="micro">02 / FIELD DEPLOYED</div><p><span>代码算真账</span> · <span>双盲守红线</span> · <span>3D 见真章</span></p></div>
+      <div class="beat two"><div class="micro">02 / FIELD DEPLOYED</div><p>代码算真账<br>蒙眼守红线<br>3D 见真章</p></div>
     </div>
   </section>
 </div>
 <section class="wrap" id="work">
   <div class="kicker">03 — PRACTICE / FOCH</div>
-  <h2 class="statement">我是 foch，前线部署策略师。<span>八年高客单销售与培训实战，用跨模型双盲评测、确定性算账与 3D 交互，把企业 AI 从概念演示推向真账验收。</span></h2>
+  <h2 class="statement">我是 foch，前线部署策略师。<span>八年高客单销售与培训实战，用跨模型蒙眼评测、确定性算账与 3D 交互，把企业 AI 从概念演示推向真账验收。</span></h2>
   <div class="projects">
     <article>
       <div class="micro">01 / COMPLIANCE BENCH</div>
       <h3>cn-health-sales-<br>compliance-bench</h3>
-      <p>7 款主流模型 251 轮蒙眼实测 · 不给规则 0% 可用，加规则后 6 主力达 96.3%</p>
-      <div class="links"><a href="bench.html">进入深度实证 →</a><a href="https://github.com/ffoch5720-commits/cn-health-sales-compliance-bench" target="_blank" rel="noopener">GITHUB ↗</a></div>
+      <p><span>7 款模型 251 轮蒙眼实测 · 6 款主力可用率 0% → 96.3%，</span><span>附在线话术拦截台</span></p>
+      <div class="links"><a href="bench.html">进入评测与实测 →</a><a href="https://github.com/ffoch5720-commits/cn-health-sales-compliance-bench" target="_blank" rel="noopener">GITHUB ↗</a></div>
     </article>
     <article>
       <div class="micro">02 / SMB PLAYBOOK</div>
       <h3>cn-smb-ai-<br>augmentation-playbook</h3>
-      <p>15–100 人民企 AI 增能 · 增长不增编 × 14 天三关</p>
-      <div class="links"><a href="playbook.html">进入手册与算账 →</a><a href="https://github.com/ffoch5720-commits/cn-smb-ai-augmentation-playbook" target="_blank" rel="noopener">GITHUB ↗</a></div>
+      <p><span>15–100 人民企 AI 增能 · 增长不增编 × 14 天三关，</span><span>附询盘初筛与真账计算</span></p>
+      <div class="links"><a href="playbook.html">进入手册与沙盒 →</a><a href="https://github.com/ffoch5720-commits/cn-smb-ai-augmentation-playbook" target="_blank" rel="noopener">GITHUB ↗</a></div>
     </article>
     <article>
       <div class="micro">03 / INTERACTIVE 3D</div>
-      <h3>3D 正畸课件<br>双根磨牙剖面</h3>
-      <p>拖动旋转模型，比较牙根两侧的骨改建。</p>
-      <div class="links"><a href="anatomy-demo/index.html">体验交互课件 →</a></div>
+      <h3>多器官 3D 解剖<br>与立体病例教学</h3>
+      <p><span>心脏 · 肝 · 肾 · 肺 · 膝关节 · 胰腺与正畸力学，</span><span>支持剖切、透视与同屏对照</span></p>
+      <div class="links"><a href="anatomy-demo/index.html">进入暗室 3D 舱 →</a><a href="resume.html">简历 / PDF →</a></div>
     </article>
   </div>
 </section>
@@ -228,14 +228,16 @@ a:hover .arrow{transform:translateX(4px)}
 </footer>
 <script>
 (()=>{
-  const root=document.documentElement,topbar=document.querySelector('.top');
+  const root=document.documentElement,topbar=document.querySelector('.top'),work=document.querySelector('#work');
   function progress(){
     const total=root.scrollHeight-innerHeight;
     root.style.setProperty('--read',total?Math.min(1,Math.max(0,scrollY/total)):0);
-    topbar.classList.toggle('scrolled',scrollY>8);
+    // 影片段不铺黑幕，免得切掉人物头顶。正文滚到顶栏下方时才需要。
+    topbar.classList.toggle('scrolled',work.getBoundingClientRect().top<topbar.offsetHeight);
   }
   function fit(){
     root.style.setProperty('--screen-h',innerHeight+'px');
+    root.style.setProperty('--top-h',(topbar.offsetHeight+12)+'px');
     progress();
   }
   fit();
@@ -266,34 +268,46 @@ a:hover .arrow{transform:translateX(4px)}
   // 只允许一次未完成的 seek。视频忙时保留最新目标，完成后再取样。
   function track(id){
     const video=document.getElementById(id);
-    // 连续跳帧会使远程范围请求频繁中止。每幕只下载一次，再在本地定位。
-    let loading=false, failed=false;
+    // 连续跳帧会使远程范围请求频繁中止。每幕只下载一次，再在本地定位；支持中断与错误自愈释放。
+    let loading=false, failed=false, blobUrl=null, ctrl=null;
+    function cleanup(){
+      ctrl?.abort();ctrl=null;loading=false;
+      video.classList.remove('ready');
+      video.removeAttribute('src');
+      video.load();
+      if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null;}
+    }
     async function loadVideo(){
       if(loading || failed || reduced.matches || video.hasAttribute('src'))return;
       loading=true;
+      const myCtrl=ctrl=new AbortController();
       try{
         const src=video.dataset.src;
         if(location.protocol==='file:'){
           video.src=src;
         }else{
-          const response=await fetch(src);
+          const response=await fetch(src,{signal:myCtrl.signal});
           if(!response.ok)throw new Error('Film unavailable');
           const file=await response.blob();
-          video.src=URL.createObjectURL(file);
+          if(reduced.matches||myCtrl.signal.aborted)return;
+          if(blobUrl)URL.revokeObjectURL(blobUrl);
+          blobUrl=URL.createObjectURL(file);
+          video.src=blobUrl;
         }
-      }catch{
-        failed=true;
-        video.classList.remove('ready');
-      }finally{loading=false}
+      }catch(err){
+        if(err?.name!=='AbortError'){failed=true;cleanup();}
+      }finally{if(ctrl===myCtrl){ctrl=null;loading=false;}}
     }
+    reduced.addEventListener?.('change',()=>{if(reduced.matches)cleanup();else{failed=false;schedule();}});
+    addEventListener('pagehide',()=>{if(blobUrl){cleanup();failed=false;}});
     video.addEventListener('loadeddata',schedule);
-    window.addEventListener('online',()=>{failed=false;schedule()});
+    window.addEventListener('online',()=>{if(failed||video.error){cleanup();failed=false;schedule();}});
     // 连续拖动时也在第一个已完成的目标帧上揭开海报，无需等指针静止。
     video.addEventListener('seeked',()=>{
       if(video.readyState>=2&&!video.error)video.classList.add('ready');
       schedule();
     });
-    video.addEventListener('error',()=>video.classList.remove('ready'));
+    video.addEventListener('error',()=>{failed=true;cleanup();});
     return progress=>{
       loadVideo();
       if(loading||!Number.isFinite(video.duration)||video.error||video.seeking)return;

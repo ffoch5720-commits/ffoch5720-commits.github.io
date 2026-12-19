@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>范海龙（foch）· 个人简历与项目实证下载</title>
+<meta name="description" content="范海龙（foch）· 8年高客单销售与专职讲师实战，企业AI解决方案、合规评测与3D互动培训落地简历。支持一键下载双页实证版与一页版PDF。">
+<link rel="canonical" href="https://ffoch5720-commits.github.io/resume.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="范海龙（foch）· 个人简历与项目实证下载">
+<meta property="og:description" content="8年高客单销售与专职讲师实战，企业AI解决方案、合规评测与3D互动培训落地简历。">
+<meta property="og:url" content="https://ffoch5720-commits.github.io/resume.html">
+<meta property="og:image" content="https://ffoch5720-commits.github.io/assets/cover.jpg">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.lead h1 span{display:inline;font-size:.72em}
+.role{font-size:clamp(20px,2vw,32px);line-height:1.4;letter-spacing:-.025em;margin-bottom:16px}
+.lead .meta{font-size:15px;max-width:none;margin-top:36px;border-top:var(--rule);padding-top:18px}
+.meta a{white-space:nowrap;color:var(--ink)}
+.downloads{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.downloads .btn{margin:0;font:300 15px var(--display);letter-spacing:.035em}
+.btn.outline{color:var(--ink);background:transparent;border:1px solid #ffffff47}
+.btn.outline:hover{border-color:var(--ink)}
+.cv-row{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:baseline;gap:20px var(--gutter);border-top:var(--rule);padding:clamp(34px,3.2vw,56px) 0}
+.cv-row h2{font-size:22px;line-height:1.4;letter-spacing:-.02em}
+.cv-row h2 span{font:400 11px var(--mono);letter-spacing:.12em;color:var(--muted);margin-right:12px;vertical-align:middle}
+.cv-row h3{line-height:1.3;text-wrap:pretty;overflow-wrap:anywhere}
+.cv-row p{max-width:50em;margin-top:12px;line-height:1.8}
+.cv-row article+article{margin-top:32px;padding-top:30px;border-top:var(--rule)}
+.cv-row .refs{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:12px;font-size:14px;color:var(--ink)}
+.refs a+a,.position{color:var(--muted)}
+.refs a:hover,.meta a:hover{text-decoration:underline;text-underline-offset:4px}
+.position{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;margin-top:8px;font-size:14px;font-variant-numeric:tabular-nums}
+.cv-row dl{margin:0}
+.cv-row dl div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:12px}
+.cv-row dl div+div{margin-top:16px;padding-top:16px;border-top:var(--rule)}
+dd{margin:0;color:var(--text);max-width:44em}
+/* 长栏目滚动时，左侧栏目名停在顶栏下方 */
+@media(min-width:901px){
+ .cv-row h2{position:sticky;top:calc(var(--top-h,96px) + 8px)}
+}
+@media(max-width:900px){
+ .cv-row{grid-template-columns:1fr}
+ .cv-row h2{font-size:18px;color:var(--text)}
+}
+@media(max-width:600px){
+ .lead h1{font-size:15vw}
+ .meta .sep{display:none}
+ .meta a{display:block;width:fit-content}
+ .downloads{gap:8px}
+ .downloads .btn{font-size:13px;letter-spacing:0;padding-inline:12px}
+ .cv-row dl div{grid-template-columns:1fr;gap:5px}
+ .cv-row p,dd{font-size:15px}
+}
+@media print{
+ @page{size:A4;margin:14mm}
+ :root{--rule:1px solid #aaa}
+ .downloads,.refs,.next{display:none!important}
+ .wrap{width:100%}
+ body{font:400 10pt/1.45 var(--display)}
+ .lead{padding:0 0 12pt}
+ .lead h1{font-size:30pt;margin:8pt 0}
+ .role{font-size:14pt;margin:6pt 0}
+ .lead p,.lead .meta,.cv-row p,.position,dd{font-size:10pt;max-width:none}
+ .lead .meta{margin-top:10pt;padding-top:6pt}
+ .cv-row{display:block;padding:10pt 0}
+ .cv-row h2{position:static;font-size:13pt;margin-bottom:6pt;break-after:avoid}
+ .cv-row h3{font-size:11pt;font-weight:400}
+ .cv-row p,.position{margin-top:3pt}
+ .cv-row article+article{margin-top:8pt;padding-top:8pt}
+ .cv-row article,dl div{break-inside:avoid}
+ .cv-row dl div{grid-template-columns:7em 1fr;gap:8pt}
+ .cv-row dl div+div{margin-top:5pt;padding-top:0;border-top:0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="rail wrap">
+    <a class="brand" href="index.html" aria-label="foch，返回首页">FOCH</a>
+    <nav aria-label="主导航">
+      <a href="index.html#work">WORK</a>
+      <a href="bench.html">合规评测</a>
+      <a href="playbook.html">增能手册</a>
+      <a href="anatomy-demo/index.html">3D 解剖</a>
+      <a href="resume.html" aria-current="page">简历</a>
+      <button class="copy" aria-label="CONTACT 复制邮箱">CONTACT</button>
+    </nav>
+  </div>
+</header>
+<div id="toast" role="status"></div>
+<div class="progress" aria-hidden="true"></div>
+
+<main class="wrap">
+<section class="lead">
+  <div class="kicker">04　CURRICULUM VITAE · 范海龙</div>
+  <h1>范海龙 <span>foch</span></h1>
+  <div class="role">企业 AI 解决方案 · 售前交付与一线培训</div>
+  <p>我做过四年家装销售，也在大健康和医美门店带过销售团队、做过专职讲师。现在我和一线员工一起拆解询盘、核价与客户答疑流程，用旧单检验 AI 的回答，再把容易出错的环节做成实操课。</p>
+  <p class="meta">8 年销售与培训　·　退役军人　·　全国机动<span class="sep">　·　</span><a href="mailto:ffoch5720@gmail.com">ffoch5720@gmail.com</a></p>
+  <div class="downloads">
+    <a class="btn" href="assets/resume/FOCH_范海龙_AI业务落地与项目实证_双页版.pdf" download>下载双页实证版 PDF ↓</a>
+    <a class="btn outline" href="assets/resume/FOCH_范海龙_AI业务落地与培训_一页版.pdf" download>下载一页版 PDF ↓</a>
+  </div>
+</section>
+<section class="cv-row">
+  <h2><span>01 /</span> 代表项目</h2>
+  <div>
+    <article>
+      <h3>销售 AI 合规评测</h3>
+      <p>组织 7 款模型完成 251 轮蒙眼评测。不给规则时，126 轮中没有一轮达到可用标准。加入规则后，6 款主力模型有 103/107 轮可用（96.3%）。7 款模型都未能凭记忆写对新版条号。</p>
+      <p class="refs"><a href="bench.html#demo-stage">查看追问与拦截 →</a><a href="https://github.com/ffoch5720-commits/cn-health-sales-compliance-bench" target="_blank" rel="noopener">GITHUB ↗</a></p>
+    </article>
+    <article>
+      <h3>中小企业 AI 增能手册</h3>
+      <p>为 15–100 人企业编写六章试点手册。将 20 张旧单拆成规则归纳和独立盲测两组，另附 8 道询盘自测题。配套 Python 算账脚本通过 10/10 项单元测试。</p>
+      <p class="refs"><a href="playbook.html#triage-lab">现场四问分诊 →</a><a href="playbook.html#roi">试算现金收益 →</a><a href="https://github.com/ffoch5720-commits/cn-smb-ai-augmentation-playbook" target="_blank" rel="noopener">GITHUB ↗</a></p>
+    </article>
+    <article>
+      <h3>多器官 3D 解剖与病例教学</h3>
+      <p>把六组器官、11 类模拟病变和正畸力学做成可旋转、可对照的课件。线下版本含 51 页内训内容，支持 ESP32 旋钮控场。配套只读知识库通过 129 项自动测试。</p>
+      <p class="refs"><a href="anatomy-demo/index.html">进入暗室 3D 舱 →</a></p>
+    </article>
+  </div>
+</section>
+<section class="cv-row">
+  <h2><span>02 /</span> 工作经历</h2>
+  <div>
+    <article>
+      <h3>大健康 / 医美集团</h3>
+      <div class="position"><span>市场管理 · 销售经理 · 专职培训讲师</span><span>2022.09 – 至今</span></div>
+      <p>负责合作门店运营、排班与区域业绩，跨省驻店支持新项目。面向店长、咨询师和客户讲授健康管理课程，一对一解读体检指标。</p>
+      <p>2025 年起，将话术自查、指标核对和客户方案整理编入 AI 辅助流程，用可旋转剖切的 3D 教具讲解复杂结构。</p>
+    </article>
+    <article>
+      <h3>家装全案工程公司</h3>
+      <div class="position"><span>销售经理 / 主管 · 江西南昌</span><span>2016.01 – 2020.01</span></div>
+      <p>负责私域获客与老业主转介绍。从梳理家庭需求、匹配户型预算，到展厅工艺讲解和闭口报价谈判，全程跟进。</p>
+    </article>
+  </div>
+</section>
+<section class="cv-row">
+  <h2><span>03 /</span> 业务交付能力</h2>
+  <dl>
+    <div><dt>需求与验收</dt><dd>驻场梳理漏单和返工原因，与负责人约定预算、止损条件和第 14 天的验收指标。</dd></div>
+    <div><dt>评测与质检</dt><dd>制定业务规则和评分标准，组织跨模型盲评，用程序核对引用、拦截越权承诺。</dd></div>
+    <div><dt>培训与复盘</dt><dd>把工作流程拆成新人能跟做的实操课，撤掉提醒后跟踪主动复用和下游返工情况。</dd></div>
+  </dl>
+</section>
+<section class="cv-row">
+  <h2><span>04 /</span> 教育与基础条件</h2>
+  <dl>
+    <div><dt>渭南师范学院</dt><dd>设计专业，2012 年入学，因应征入伍肄业。</dd></div>
+    <div><dt>基础条件</dt><dd>退役军人 · 初级营养师 · C1 驾照 · 10 年社会工作经历</dd></div>
+    <div><dt>工作地点</dt><dd>可跨省出差及驻场，优先考虑广州、深圳、杭州、长沙、厦门和上海。</dd></div>
+  </dl>
+</section>
+</main>
+<footer class="wrap next">
+  <a href="index.html#work">← WORK</a>
+  <a href="https://github.com/ffoch5720-commits" target="_blank" rel="noopener">GITHUB ↗</a>
+  <a href="mailto:ffoch5720@gmail.com">ffoch5720@gmail.com</a>
+</footer>
+<script>
+(()=>{
+  const root=document.documentElement,topbar=document.querySelector('.top');
+  function progress(){
+    const total=root.scrollHeight-innerHeight;
+    root.style.setProperty('--read',total?Math.min(1,Math.max(0,scrollY/total)):0);
+    topbar.classList.toggle('scrolled',scrollY>8);
+  }
+  function fit(){
+    root.style.setProperty('--screen-h',innerHeight+'px');
+    root.style.setProperty('--top-h',(topbar.offsetHeight+12)+'px');
+    progress();
+  }
+  fit();
+  addEventListener('resize',fit);
+  addEventListener('scroll',progress,{passive:true});
+  new ResizeObserver(progress).observe(document.body);
+  let hideToast;
+  document.querySelector('.copy').onclick=async()=>{
+    const email='ffoch5720@gmail.com',toast=document.querySelector('#toast');
+    try {
+      await navigator.clipboard.writeText(email);
+      toast.textContent='已复制 '+email;
+    } catch {window.prompt('请手动复制邮箱',email);return}
+    clearTimeout(hideToast);hideToast=setTimeout(()=>toast.textContent='',2600);
+  };
+})();
+</script>
+</body>
+</html>

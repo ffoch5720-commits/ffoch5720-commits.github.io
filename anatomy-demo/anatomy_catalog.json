@@ -1,0 +1,1086 @@
+{
+  "attribution": "六组器官改编自 NIH HuBMAP Human Reference Atlas（Kristen Browne、Heidi Schlehlein，2024），基础数据来自美国国家医学图书馆 Visible Human Male。原模采用 CC BY 4.0 许可。本站重新分组、减面与贴图，补绘部分血管、导管和韧带，病变为教学模拟。",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "sources": {
+    "heart": "https://doi.org/10.48539/HBM564.WKNG.249",
+    "liver": "https://doi.org/10.48539/HBM896.WMSL.867",
+    "kidney": "https://doi.org/10.48539/HBM759.JKKF.434",
+    "lungs": "https://doi.org/10.48539/HBM532.KLZD.394",
+    "knee": "https://doi.org/10.48539/HBM839.JJQF.873",
+    "pancreas": "https://doi.org/10.48539/HBM396.QWWJ.639"
+  },
+  "course": {
+    "heart": [
+      "heart",
+      "heart_mi",
+      "heart_lv"
+    ],
+    "liver": [
+      "liver",
+      "liver_fatty",
+      "liver_cirrhosis"
+    ],
+    "kidney": [
+      "kidney",
+      "kidney_stone",
+      "kidney_ckd"
+    ],
+    "lungs": [
+      "lungs",
+      "lungs_copd",
+      "lungs_pneumonia"
+    ],
+    "knee": [
+      "knee",
+      "knee_oa",
+      "knee_meniscus"
+    ],
+    "pancreas": [
+      "pancreas",
+      "pancreas_stone"
+    ]
+  },
+  "lessons": {
+    "heart": {
+      "name": "心脏与冠脉",
+      "why": "心脏把血送到全身，心肌自己也要靠表面的冠状动脉供血。",
+      "line": "先跟着红色细枝走到心尖，再切开看，血在心脏里面怎么走？"
+    },
+    "heart_mi": {
+      "name": "冠脉狭窄与心梗",
+      "why": "冠脉里的黄色斑块挤窄了血流通道。这个病例中，供血中断太久，下方一片心肌已经坏死。",
+      "line": "先找血管里的黄色窄口，再往下看那块暗红的凹陷。上游断了供，受损的却在下游。"
+    },
+    "heart_lv": {
+      "name": "高血压与左室肥厚",
+      "why": "长期血压高，左心室要更用力才能把血打出去。这一例里肌肉向内增厚，留给血液的空间变小了。",
+      "line": "在同一个位置切开看。墙往里长，留给血液的房间就小了。"
+    },
+    "liver": {
+      "name": "肝脏与胆道",
+      "why": "肝脏接收来自肠道的血，处理其中的营养物质，还会分泌胆汁。",
+      "line": "打开透视，找两条不同的路。一条把血送进来，一条把胆汁送出去。"
+    },
+    "liver_fatty": {
+      "name": "重度脂肪肝",
+      "why": "脂肪在肝细胞里积得太多，这个模型里的肝脏变大、发黄，边缘也变得圆钝。",
+      "line": "沿着两边肝脏的下缘比一比，哪一边更厚、更圆？"
+    },
+    "liver_cirrhosis": {
+      "name": "结节性肝硬化",
+      "why": "反复损伤留下的瘢痕把肝组织分隔成结节，血液流过肝脏的阻力也可能增加。",
+      "line": "转到侧面，看看原本平滑的表面，为什么变得一块一块？再透视看门静脉的粗细。"
+    },
+    "kidney": {
+      "name": "肾脏与排尿通道",
+      "why": "肾脏过滤血液、形成尿液。尿液从一个个肾锥体尖端流入肾盏，再汇入肾盂。",
+      "line": "从外圈往里指，先找扇形的锥体，再顺着尖端找中间的漏斗。"
+    },
+    "kidney_stone": {
+      "name": "鹿角形结石与积水",
+      "why": "结石沿着肾盂和肾盏向几处伸展，挡住尿液的去路。尿液积在上游，收集尿液的空间随之扩张。",
+      "line": "找中间那块分叉的石头，像不像给排水管浇了个模子？再比比两边漏斗有多宽。"
+    },
+    "kidney_ckd": {
+      "name": "慢性肾萎缩",
+      "why": "一些慢性肾病会使肾组织逐渐减少。这里用缩小的轮廓、变薄的皮质和不平的表面示意。",
+      "line": "两边用同一把尺。先比大小，再从外面切进去，看外圈还剩多厚。"
+    },
+    "lungs": {
+      "name": "肺叶与支气管",
+      "why": "气管分成左右两路，再分成许多细支。右肺有三叶，左肺有两叶。",
+      "line": "打开透视，顺着这棵倒过来的树，从树干追到最细的枝。"
+    },
+    "lungs_copd": {
+      "name": "慢阻肺与肺大泡",
+      "why": "这个病例里，一些肺泡之间的隔壁受损，合成更大的气腔。肺看起来更鼓，能交换气体的表面积却减少了。",
+      "line": "看看肺尖这几个薄泡。很多小房间打通，房间大了，能用来交换气体的墙面却少了。"
+    },
+    "lungs_pneumonia": {
+      "name": "大叶性肺炎实变",
+      "why": "右肺下叶的许多肺泡被炎性液体和细胞占据，原先含气的组织变得更密实。",
+      "line": "转到背面找深红色的下叶，想象一块海绵吸满了水，能装空气的地方就少了。"
+    },
+    "knee": {
+      "name": "膝关节与半月板",
+      "why": "关节软骨让骨头表面平滑，半月板帮助分散承重时的压力。",
+      "line": "把膝盖上下拉开，找到两片弯弯的垫子，看看它们夹在哪两块骨头之间。"
+    },
+    "knee_oa": {
+      "name": "软骨磨损与骨刺",
+      "why": "膝关节内侧的软骨局部磨穿，露出下面的骨面，关节边缘还长出了骨赘。",
+      "line": "把两边拉开一样远。顺着蓝白色的光滑表面走，找找哪儿露出了黄色骨面。"
+    },
+    "knee_meniscus": {
+      "name": "半月板撕裂与积液",
+      "why": "内侧半月板出现一道从边缘向内的裂口，周围组织受到刺激，关节里可能出现积液。",
+      "line": "看内侧这片月牙，沿着边缘找一道红色缺口，再看看上方积液的位置。"
+    },
+    "pancreas": {
+      "name": "胰腺与胆总管",
+      "why": "胰腺分泌帮助消化的胰液。胰管和胆总管在靠近十二指肠的地方相遇。",
+      "line": "透视后顺着两条管子找一找，看看它们最后通向哪里。"
+    },
+    "pancreas_stone": {
+      "name": "胆石梗阻与胰腺炎",
+      "why": "这颗结石卡在两条管道汇合的出口附近，胰液排出受阻，胰腺发炎、肿胀。",
+      "line": "从黄石头往回看，一边是变粗的管道，一边是肿起来的胰头。"
+    }
+  },
+  "parts": {
+    "heart": [
+      {
+        "id": "lv",
+        "name": "左心室",
+        "why": "把含氧丰富的血送进主动脉，肌肉壁比右心室厚。",
+        "line": "先找最厚的这圈肌肉，它要把血送得最远。",
+        "swatch": "#ab443b"
+      },
+      {
+        "id": "rv",
+        "name": "右心室",
+        "why": "把回到心脏的血送往肺里换气。",
+        "line": "跟着出口找一找，下一站就是肺。",
+        "swatch": "#b95349"
+      },
+      {
+        "id": "atrium_l",
+        "name": "左心房",
+        "why": "从肺静脉接收含氧丰富的血，再交给左心室。",
+        "line": "从肺回来的血先在这里接站。",
+        "swatch": "#c26c63"
+      },
+      {
+        "id": "atrium_r",
+        "name": "右心房",
+        "why": "接收从全身回流的血，送到右心室。",
+        "line": "上下两条回程路在这里碰头。",
+        "swatch": "#a65a55"
+      },
+      {
+        "id": "septum",
+        "name": "室间隔",
+        "why": "分开左右心室，也参与收缩。左心室肥厚时，这道隔墙也可能变厚。",
+        "line": "比较两边的中间这堵墙，留给左心室的空间有什么变化？",
+        "swatch": "#d86750"
+      },
+      {
+        "id": "mitral",
+        "name": "二尖瓣",
+        "why": "位于左心房和左心室之间，心室收缩时关闭，减少血液倒流。",
+        "line": "血进了左心室，这扇门就得关好。",
+        "swatch": "#ffdfb6"
+      },
+      {
+        "id": "tricuspid",
+        "name": "三尖瓣",
+        "why": "位于右心房和右心室之间，帮助血液向前流。",
+        "line": "沿着右心房往下，就能找到这道单向门。",
+        "swatch": "#ffdaa3"
+      },
+      {
+        "id": "pulmonary_valve",
+        "name": "肺动脉瓣",
+        "why": "位于右心室出口，防止血从肺动脉倒流。",
+        "line": "这是通往肺的出口，血过去后门会关上。",
+        "swatch": "#ffdfbf"
+      },
+      {
+        "id": "aortic_valve",
+        "name": "主动脉瓣",
+        "why": "位于左心室出口，阻止已经泵出的血倒流回来。",
+        "line": "从左心室去全身，要先经过这道门。",
+        "swatch": "#ffdfb2"
+      },
+      {
+        "id": "papillary",
+        "name": "乳头肌",
+        "why": "通过腱索牵住瓣叶，帮助瓣膜在心室收缩时保持位置。",
+        "line": "像拉住降落伞的绳子，固定住活动的瓣叶。",
+        "swatch": "#e07b65"
+      },
+      {
+        "id": "aorta",
+        "name": "主动脉",
+        "why": "从左心室接过血，向全身分流。",
+        "line": "找到上方弯成拱形的大血管，再看看它分出几条路。",
+        "swatch": "#d4846e"
+      },
+      {
+        "id": "pulmonary",
+        "name": "肺动脉",
+        "why": "把右心室泵出的血分送到两侧肺。",
+        "line": "沿着蓝色大弯走，血从这里去肺里补充氧气。",
+        "swatch": "#6688a3"
+      },
+      {
+        "id": "cava",
+        "name": "上下腔静脉",
+        "why": "从身体上部和下部收集回流的血，送入右心房。",
+        "line": "上下两路都在右心房会合。",
+        "swatch": "#526b94"
+      },
+      {
+        "id": "pulmonary_veins",
+        "name": "肺静脉",
+        "why": "把在肺里获得氧气的血送回左心房。",
+        "line": "把心脏转到背面，看从肺回来的入口。",
+        "swatch": "#d45959"
+      },
+      {
+        "id": "coronary",
+        "name": "冠状动脉与前降支",
+        "why": "冠状动脉沿心脏表面分支，给心肌送氧。前降支沿两个心室之间的沟向下走。",
+        "line": "用手指沿着这条红线走到心尖，这就是心肌自己的供血线路。",
+        "swatch": "#dc412b"
+      },
+      {
+        "id": "cardiac_vein",
+        "name": "心脏静脉",
+        "why": "收集流过心肌的血，送回心脏右侧。",
+        "line": "红色支路送进来，蓝色支路收回去。",
+        "swatch": "#566d90"
+      },
+      {
+        "id": "epicardial_fat",
+        "name": "心外膜脂肪",
+        "why": "分布在心脏表面的沟里，包绕部分冠脉。健康心脏也有这些脂肪。",
+        "line": "沿血管外面的是一层软垫，斑块则长在血管壁里。",
+        "swatch": "#c38a68"
+      },
+      {
+        "id": "infarct",
+        "name": "心梗坏死区",
+        "why": "这片心肌供血持续中断后受损坏死。模型用暗色凹陷标出范围。",
+        "line": "从这片暗色往上追，找到给这里供血的细枝。",
+        "swatch": "#692e32"
+      },
+      {
+        "id": "plaque",
+        "name": "冠脉斑块",
+        "why": "斑块在血管壁内堆积，挤占血液流动的空间。斑块破裂后还可能形成血栓。",
+        "line": "我们在管壁上开了个观察窗，看黄色这块占了多少地方。",
+        "swatch": "#ffca55"
+      }
+    ],
+    "liver": [
+      {
+        "id": "right_liver",
+        "name": "肝右叶",
+        "why": "肝脏较大的一侧，位于人体右上腹。",
+        "line": "面对模型时，人的右侧在我们左手边。",
+        "swatch": "#af4938"
+      },
+      {
+        "id": "left_liver",
+        "name": "肝左叶",
+        "why": "向身体左侧伸展，外缘逐渐变薄。",
+        "line": "从厚的一侧摸向薄的一侧，看看这片边缘。",
+        "swatch": "#b6503f"
+      },
+      {
+        "id": "caudate",
+        "name": "尾状叶",
+        "why": "位于肝脏背面，紧邻下腔静脉。",
+        "line": "转到背面，在大静脉旁找这一小叶。",
+        "swatch": "#9f4035"
+      },
+      {
+        "id": "quadrate",
+        "name": "方叶",
+        "why": "在肝脏下表面，紧靠胆囊。",
+        "line": "找到绿色胆囊，再看它旁边的肝组织。",
+        "swatch": "#a74337"
+      },
+      {
+        "id": "ligament",
+        "name": "肝脏韧带",
+        "why": "这些膜状结构连接肝脏、膈肌和腹壁。镰状韧带是区分左右叶的表面标志。",
+        "line": "看这条浅色带，它给我们标出了左右叶的分界。",
+        "swatch": "#ebbf94"
+      },
+      {
+        "id": "portal",
+        "name": "门静脉",
+        "why": "把来自肠道等处的血带到肝脏。肝内阻力增大时，这条通路的压力也可能升高。",
+        "line": "先看粗干，再看分支。肠道吸收的营养从这里送进肝脏。",
+        "swatch": "#7664ac"
+      },
+      {
+        "id": "hepatic_artery",
+        "name": "肝动脉",
+        "why": "给肝脏送来含氧丰富的血。",
+        "line": "在较粗的门静脉旁，找一条更细的红色供血线。",
+        "swatch": "#f45036"
+      },
+      {
+        "id": "bile_duct",
+        "name": "胆管",
+        "why": "收集肝细胞分泌的胆汁，并把它送往胆囊或小肠。",
+        "line": "这条绿色通道里走的是胆汁。",
+        "swatch": "#adcd58"
+      },
+      {
+        "id": "hepatic_vein",
+        "name": "肝静脉与下腔静脉",
+        "why": "流过肝脏的血汇入肝静脉，经下腔静脉回到心脏。",
+        "line": "把方向倒过来看，小支汇成大干，血从这里离开肝脏。",
+        "swatch": "#527fa6"
+      },
+      {
+        "id": "gallbladder",
+        "name": "胆囊",
+        "why": "暂时存放并浓缩肝脏产生的胆汁。",
+        "line": "把肝脏向上翻，下面这个绿色小袋就是储存的地方。",
+        "swatch": "#65813e"
+      }
+    ],
+    "kidney": [
+      {
+        "id": "capsule",
+        "name": "肾被膜",
+        "why": "肾脏外面包着一层薄膜。",
+        "line": "把切面退回零，看看包在最外面的这一层。",
+        "swatch": "#af493b"
+      },
+      {
+        "id": "cortex",
+        "name": "肾皮质",
+        "why": "肾脏的外圈，许多负责过滤血液的结构分布在这里。",
+        "line": "从外缘往里量一量，看看这圈组织有多厚。",
+        "swatch": "#d77451"
+      },
+      {
+        "id": "columns",
+        "name": "肾柱",
+        "why": "皮质向内延伸，分隔相邻的肾锥体。",
+        "line": "两块锥体之间的浅色隔带，就是肾柱。",
+        "swatch": "#e59772"
+      },
+      {
+        "id": "pyramids",
+        "name": "肾锥体",
+        "why": "位于肾脏深处，里面的集合管把尿液引向尖端。",
+        "line": "找几把向内收拢的小扇子，扇子的窄端指向收集尿液的地方。",
+        "swatch": "#a23b44"
+      },
+      {
+        "id": "papillae",
+        "name": "肾乳头",
+        "why": "肾锥体的尖端，尿液从这里流进肾小盏。",
+        "line": "这些尖端像一个个小出水口。",
+        "swatch": "#eea668"
+      },
+      {
+        "id": "calyces",
+        "name": "肾盏",
+        "why": "小盏接住尿液，再汇入更大的肾盏和肾盂。",
+        "line": "每个小杯子都对着一个出水口。",
+        "swatch": "#ffce8b"
+      },
+      {
+        "id": "pelvis",
+        "name": "肾盂",
+        "why": "汇集来自肾盏的尿液，接着通向输尿管。",
+        "line": "看这个漏斗，出口受阻时，上面就可能被撑宽。",
+        "swatch": "#f5ce92"
+      },
+      {
+        "id": "ureter",
+        "name": "输尿管",
+        "why": "把尿液从肾盂送到膀胱。",
+        "line": "从漏斗的窄口往下，找到这条长通道。",
+        "swatch": "#e8bc83"
+      },
+      {
+        "id": "renal_artery",
+        "name": "肾动脉",
+        "why": "将血液送到肾脏，供肾组织使用和过滤。",
+        "line": "从肾门往里看，红色入口一进来就开始分支。",
+        "swatch": "#d44434"
+      },
+      {
+        "id": "renal_vein",
+        "name": "肾静脉",
+        "why": "把经过肾脏的血送回大静脉。",
+        "line": "蓝色这条带走血，浅黄色那条带走尿液。",
+        "swatch": "#5a8eb6"
+      },
+      {
+        "id": "stone",
+        "name": "鹿角形肾结石",
+        "why": "结石在肾盂中长大，分支沿着肾盏伸展，可能挡住尿液。",
+        "line": "沿着分叉数一数，一块石头同时占了几条支路？",
+        "swatch": "#fff3c5"
+      }
+    ],
+    "lungs": [
+      {
+        "id": "rul",
+        "name": "右肺上叶",
+        "why": "位于右肺最上方，顶部就是肺尖。",
+        "line": "找右肺最高处，留意大泡常被画在哪儿。",
+        "swatch": "#e59691"
+      },
+      {
+        "id": "rml",
+        "name": "右肺中叶",
+        "why": "夹在右肺上叶与下叶之间，正面更容易看到。",
+        "line": "右边多出的这一叶，左肺没有。",
+        "swatch": "#d9817a"
+      },
+      {
+        "id": "rll",
+        "name": "右肺下叶",
+        "why": "靠近膈肌，向背面延伸。切换到肺炎病例，能看到这里出现了实变。",
+        "line": "先转到背面找下叶，再对照肺炎病例，看深色区域到哪里停下。",
+        "swatch": "#c56a67"
+      },
+      {
+        "id": "lul",
+        "name": "左肺上叶",
+        "why": "靠近心脏的一边留有凹口，给心脏腾出空间。",
+        "line": "看里面这道弯，心脏就贴在旁边。",
+        "swatch": "#e8978b"
+      },
+      {
+        "id": "lll",
+        "name": "左肺下叶",
+        "why": "左肺的后下部，和其他肺叶一起参与呼吸。",
+        "line": "转到背面，会发现下叶比正面看到的大。",
+        "swatch": "#cc7974"
+      },
+      {
+        "id": "bronchi",
+        "name": "支气管树",
+        "why": "支气管一级级分叉，把空气送入各个肺段。",
+        "line": "选一条小路，看看能追到哪一片肺叶。",
+        "swatch": "#f3cb9e"
+      },
+      {
+        "id": "bronchial_rings",
+        "name": "支气管软骨",
+        "why": "软骨支撑较大的支气管，帮助管腔保持开放。",
+        "line": "看看分叉处这些浅色支架，吸气呼气时都要留出通道。",
+        "swatch": "#f6e7c4"
+      },
+      {
+        "id": "trachea",
+        "name": "气管与主支气管",
+        "why": "空气先通过共同的气管，再分到左右两肺。",
+        "line": "从树干往下走，第一个岔口就分了左右。",
+        "swatch": "#d69880"
+      },
+      {
+        "id": "rings",
+        "name": "气管软骨环",
+        "why": "一排弧形软骨帮助气管保持通畅。",
+        "line": "像软管里面的一圈圈支撑，弯得动，也撑得住。",
+        "swatch": "#ffedcd"
+      },
+      {
+        "id": "lung_artery",
+        "name": "肺动脉分支",
+        "why": "把来自右心室的血送往肺里。",
+        "line": "打开透视，找和气道一起走的蓝色分支。",
+        "swatch": "#4889b4"
+      },
+      {
+        "id": "lung_vein",
+        "name": "肺静脉分支",
+        "why": "收集在肺里获得氧气的血，送回左心房。",
+        "line": "这些红色细支汇到一起，把血送回心脏。",
+        "swatch": "#d95248"
+      },
+      {
+        "id": "bullae",
+        "name": "肺大泡",
+        "why": "相邻的肺泡壁受损后，局部形成较大的含气空间。",
+        "line": "看肺尖的半透明薄泡，想想里面原先有多少小隔间。",
+        "swatch": "#ecdad1"
+      }
+    ],
+    "knee": [
+      {
+        "id": "femur",
+        "name": "股骨下端",
+        "why": "大腿骨末端有两个圆隆的关节面，和胫骨共同承重。",
+        "line": "看看上面这两个圆头，弯腿时就在下面的关节面上滚动和滑动。",
+        "swatch": "#ead4ae"
+      },
+      {
+        "id": "tibia",
+        "name": "胫骨上端",
+        "why": "小腿主要承重的骨头，上方的平台托住股骨。",
+        "line": "把关节拉开，看看半月板放在哪个平台上。",
+        "swatch": "#e5cba1"
+      },
+      {
+        "id": "fibula",
+        "name": "腓骨",
+        "why": "小腿外侧较细的骨头，为韧带和肌肉提供附着点。",
+        "line": "找到这根细骨，就能认出膝盖的外侧。",
+        "swatch": "#ebd7b8"
+      },
+      {
+        "id": "patella",
+        "name": "髌骨",
+        "why": "位于膝关节前面，帮助大腿肌肉更有效地伸直小腿。",
+        "line": "这就是坐着屈伸膝盖时，手能摸到的那块骨头。",
+        "swatch": "#f2debd"
+      },
+      {
+        "id": "cartilage",
+        "name": "关节软骨",
+        "why": "覆盖关节面的光滑组织，帮助骨头在活动时顺畅滑动。",
+        "line": "沿蓝白色表面看一圈，比较哪里连续、哪里磨穿了。",
+        "swatch": "#a3d5db"
+      },
+      {
+        "id": "meniscus_medial",
+        "name": "内侧半月板",
+        "why": "位于膝关节内侧，帮助分散压力。撕裂病例在这里有一道裂口。",
+        "line": "找到靠里这片弯月，沿着边缘慢慢走一圈。",
+        "swatch": "#6cb6bd"
+      },
+      {
+        "id": "meniscus_lateral",
+        "name": "外侧半月板",
+        "why": "位于靠近腓骨的一侧，帮助股骨和胫骨贴合。",
+        "line": "先找到细长的腓骨，再看上面这片垫子。",
+        "swatch": "#7cc2cd"
+      },
+      {
+        "id": "acl",
+        "name": "前交叉韧带",
+        "why": "限制胫骨相对股骨过度向前滑动。",
+        "line": "两条带子交叉着拉住关节，先看限制往前滑的这条。",
+        "swatch": "#f4e4bd"
+      },
+      {
+        "id": "pcl",
+        "name": "后交叉韧带",
+        "why": "限制胫骨相对股骨过度向后滑动。",
+        "line": "从侧面看，另一条带子管的是往后滑。",
+        "swatch": "#e3cc9e"
+      },
+      {
+        "id": "collateral",
+        "name": "侧副韧带",
+        "why": "分布在膝关节两边，限制过度侧向活动。",
+        "line": "看看两侧的固定带，帮膝盖稳住左右方向。",
+        "swatch": "#e6d3ac"
+      },
+      {
+        "id": "exposure",
+        "name": "软骨磨穿露骨",
+        "why": "软骨局部磨穿，下面较硬的骨面露了出来。",
+        "line": "看黄色这块，和旁边平滑的软骨之间有一道台阶。",
+        "swatch": "#e6b25e"
+      },
+      {
+        "id": "osteophyte",
+        "name": "关节边缘骨刺",
+        "why": "关节退变时，边缘可能长出突起的骨组织。",
+        "line": "顺着原来的圆弧走，找几处多出来的硬突起。",
+        "swatch": "#e4bd84"
+      },
+      {
+        "id": "tear",
+        "name": "半月板裂口",
+        "why": "裂口从半月板边缘向内延伸，局部组织分开。",
+        "line": "把上下骨头拉开，看这道红色缺口切进了多深。",
+        "swatch": "#cf3c32"
+      },
+      {
+        "id": "effusion",
+        "name": "关节积液",
+        "why": "受到刺激后，关节腔内的液体可能增多。这里用半透明区域标示。",
+        "line": "这片浅色区域标的是多出来的液体，下面才是裂口。",
+        "swatch": "#efa477"
+      }
+    ],
+    "pancreas": [
+      {
+        "id": "pan_head",
+        "name": "胰头",
+        "why": "位于胰腺较宽的一端，紧挨着十二指肠。",
+        "line": "沿着弯成字母 C 的肠管看，里面包住的就是胰头。",
+        "swatch": "#ecab73"
+      },
+      {
+        "id": "pan_neck",
+        "name": "胰颈",
+        "why": "连接较宽的胰头和向侧方延伸的胰体。",
+        "line": "找到宽头和长身之间收窄的部分。",
+        "swatch": "#e2a06a"
+      },
+      {
+        "id": "pan_body",
+        "name": "胰体",
+        "why": "位于胰腺中段，分泌的胰液进入胰管。",
+        "line": "从这里往两端走，一端到胰头，一端到胰尾。",
+        "swatch": "#eab073"
+      },
+      {
+        "id": "pan_tail",
+        "name": "胰尾",
+        "why": "胰腺向脾脏方向伸出的末端。",
+        "line": "沿长轴找到最远端，再顺着胰管往回走。",
+        "swatch": "#e4a06e"
+      },
+      {
+        "id": "uncinate",
+        "name": "钩突",
+        "why": "从胰头下方伸出的一小部分胰腺组织。",
+        "line": "转到下方，找胰头下面那段弯钩。",
+        "swatch": "#cf8556"
+      },
+      {
+        "id": "pan_duct",
+        "name": "主胰管",
+        "why": "收集各处分泌的胰液，送往十二指肠。",
+        "line": "沿蓝色线从细到粗走，看看出口在哪里。",
+        "swatch": "#68b4c1"
+      },
+      {
+        "id": "common_duct",
+        "name": "胆总管",
+        "why": "把胆汁送进十二指肠，末端靠近主胰管。",
+        "line": "沿绿色这条路往下找，两条路在哪里会合？",
+        "swatch": "#87af57"
+      },
+      {
+        "id": "duodenum",
+        "name": "十二指肠",
+        "why": "接收从胃里来的食物，也接收胰液和胆汁。",
+        "line": "弯曲的肠管围着胰头，消化液就在这里和食物碰面。",
+        "swatch": "#d88970"
+      },
+      {
+        "id": "bile_stone",
+        "name": "出口处胆石",
+        "why": "结石卡在胆总管末端附近，可能连带影响胰液排出。",
+        "line": "找这颗黄色石头，再往上看两条管道各变粗了多少。",
+        "swatch": "#f8c445"
+      }
+    ]
+  },
+  "models": {
+    "heart": {
+      "file": "models/heart.glb",
+      "bytes": 3272972,
+      "triangles": 46223,
+      "textures": [
+        "heart_albedo",
+        "heart_normal",
+        "heart_orm"
+      ],
+      "parts": [
+        "lv",
+        "rv",
+        "atrium_l",
+        "atrium_r",
+        "septum",
+        "mitral",
+        "tricuspid",
+        "pulmonary_valve",
+        "aortic_valve",
+        "papillary",
+        "aorta",
+        "pulmonary",
+        "cava",
+        "pulmonary_veins",
+        "coronary",
+        "cardiac_vein",
+        "epicardial_fat"
+      ]
+    },
+    "heart_mi": {
+      "file": "models/heart_mi.glb",
+      "bytes": 4740176,
+      "triangles": 48047,
+      "textures": [
+        "heart_albedo",
+        "heart_normal",
+        "heart_orm",
+        "stone_albedo",
+        "stone_normal",
+        "stone_orm"
+      ],
+      "parts": [
+        "infarct",
+        "lv",
+        "rv",
+        "atrium_l",
+        "atrium_r",
+        "septum",
+        "mitral",
+        "tricuspid",
+        "pulmonary_valve",
+        "aortic_valve",
+        "papillary",
+        "aorta",
+        "pulmonary",
+        "cava",
+        "pulmonary_veins",
+        "coronary",
+        "cardiac_vein",
+        "epicardial_fat",
+        "plaque"
+      ]
+    },
+    "heart_lv": {
+      "file": "models/heart_lv.glb",
+      "bytes": 3285444,
+      "triangles": 46222,
+      "textures": [
+        "heart_albedo",
+        "heart_normal",
+        "heart_orm"
+      ],
+      "parts": [
+        "lv",
+        "rv",
+        "atrium_l",
+        "atrium_r",
+        "septum",
+        "mitral",
+        "tricuspid",
+        "pulmonary_valve",
+        "aortic_valve",
+        "papillary",
+        "aorta",
+        "pulmonary",
+        "cava",
+        "pulmonary_veins",
+        "coronary",
+        "cardiac_vein",
+        "epicardial_fat"
+      ]
+    },
+    "liver": {
+      "file": "models/liver.glb",
+      "bytes": 3275220,
+      "triangles": 54098,
+      "textures": [
+        "liver_albedo",
+        "liver_normal",
+        "liver_orm"
+      ],
+      "parts": [
+        "right_liver",
+        "left_liver",
+        "caudate",
+        "quadrate",
+        "ligament",
+        "portal",
+        "hepatic_artery",
+        "bile_duct",
+        "hepatic_vein",
+        "gallbladder"
+      ]
+    },
+    "liver_fatty": {
+      "file": "models/liver_fatty.glb",
+      "bytes": 2797236,
+      "triangles": 39601,
+      "textures": [
+        "liver_albedo",
+        "liver_normal",
+        "liver_orm"
+      ],
+      "parts": [
+        "right_liver",
+        "left_liver",
+        "caudate",
+        "quadrate",
+        "ligament",
+        "portal",
+        "hepatic_artery",
+        "bile_duct",
+        "hepatic_vein",
+        "gallbladder"
+      ]
+    },
+    "liver_cirrhosis": {
+      "file": "models/liver_cirrhosis.glb",
+      "bytes": 3379488,
+      "triangles": 39599,
+      "textures": [
+        "liver_albedo",
+        "liver_normal",
+        "liver_orm"
+      ],
+      "parts": [
+        "right_liver",
+        "left_liver",
+        "caudate",
+        "quadrate",
+        "ligament",
+        "portal",
+        "hepatic_artery",
+        "bile_duct",
+        "hepatic_vein",
+        "gallbladder"
+      ]
+    },
+    "kidney": {
+      "file": "models/kidney.glb",
+      "bytes": 3172520,
+      "triangles": 46350,
+      "textures": [
+        "kidney_albedo",
+        "kidney_normal",
+        "kidney_orm"
+      ],
+      "parts": [
+        "capsule",
+        "cortex",
+        "columns",
+        "pyramids",
+        "papillae",
+        "calyces",
+        "pelvis",
+        "ureter",
+        "renal_artery",
+        "renal_vein"
+      ]
+    },
+    "kidney_stone": {
+      "file": "models/kidney_stone.glb",
+      "bytes": 4687776,
+      "triangles": 48514,
+      "textures": [
+        "kidney_albedo",
+        "kidney_normal",
+        "kidney_orm",
+        "stone_albedo",
+        "stone_normal",
+        "stone_orm"
+      ],
+      "parts": [
+        "capsule",
+        "cortex",
+        "columns",
+        "pyramids",
+        "papillae",
+        "calyces",
+        "pelvis",
+        "ureter",
+        "renal_artery",
+        "renal_vein",
+        "stone"
+      ]
+    },
+    "kidney_ckd": {
+      "file": "models/kidney_ckd.glb",
+      "bytes": 4112232,
+      "triangles": 53843,
+      "textures": [
+        "kidney_albedo",
+        "kidney_normal",
+        "kidney_orm"
+      ],
+      "parts": [
+        "capsule",
+        "cortex",
+        "columns",
+        "pyramids",
+        "papillae",
+        "calyces",
+        "pelvis",
+        "ureter",
+        "renal_artery",
+        "renal_vein"
+      ]
+    },
+    "lungs": {
+      "file": "models/lungs.glb",
+      "bytes": 3506100,
+      "triangles": 46309,
+      "textures": [
+        "lungs_albedo",
+        "lungs_normal",
+        "lungs_orm"
+      ],
+      "parts": [
+        "rul",
+        "rml",
+        "rll",
+        "lul",
+        "lll",
+        "bronchi",
+        "bronchial_rings",
+        "trachea",
+        "rings",
+        "lung_artery",
+        "lung_vein"
+      ]
+    },
+    "lungs_copd": {
+      "file": "models/lungs_copd.glb",
+      "bytes": 3663832,
+      "triangles": 49909,
+      "textures": [
+        "lungs_albedo",
+        "lungs_normal",
+        "lungs_orm"
+      ],
+      "parts": [
+        "rul",
+        "rml",
+        "rll",
+        "lul",
+        "lll",
+        "bronchi",
+        "bronchial_rings",
+        "trachea",
+        "rings",
+        "lung_artery",
+        "lung_vein",
+        "bullae"
+      ]
+    },
+    "lungs_pneumonia": {
+      "file": "models/lungs_pneumonia.glb",
+      "bytes": 3506048,
+      "triangles": 46309,
+      "textures": [
+        "lungs_albedo",
+        "lungs_normal",
+        "lungs_orm"
+      ],
+      "parts": [
+        "rul",
+        "rml",
+        "rll",
+        "lul",
+        "lll",
+        "bronchi",
+        "bronchial_rings",
+        "trachea",
+        "rings",
+        "lung_artery",
+        "lung_vein"
+      ]
+    },
+    "knee": {
+      "file": "models/knee.glb",
+      "bytes": 2902872,
+      "triangles": 48732,
+      "textures": [
+        "knee_albedo",
+        "knee_normal",
+        "knee_orm"
+      ],
+      "parts": [
+        "femur",
+        "tibia",
+        "fibula",
+        "patella",
+        "cartilage",
+        "meniscus_medial",
+        "meniscus_lateral",
+        "acl",
+        "pcl",
+        "collateral"
+      ]
+    },
+    "knee_oa": {
+      "file": "models/knee_oa.glb",
+      "bytes": 4474488,
+      "triangles": 52140,
+      "textures": [
+        "knee_albedo",
+        "knee_normal",
+        "knee_orm",
+        "stone_albedo",
+        "stone_normal",
+        "stone_orm"
+      ],
+      "parts": [
+        "femur",
+        "tibia",
+        "fibula",
+        "patella",
+        "exposure",
+        "cartilage",
+        "meniscus_medial",
+        "meniscus_lateral",
+        "acl",
+        "pcl",
+        "collateral",
+        "osteophyte"
+      ]
+    },
+    "knee_meniscus": {
+      "file": "models/knee_meniscus.glb",
+      "bytes": 2980040,
+      "triangles": 50043,
+      "textures": [
+        "knee_albedo",
+        "knee_normal",
+        "knee_orm"
+      ],
+      "parts": [
+        "femur",
+        "tibia",
+        "fibula",
+        "patella",
+        "cartilage",
+        "tear",
+        "meniscus_medial",
+        "meniscus_lateral",
+        "acl",
+        "pcl",
+        "collateral",
+        "effusion"
+      ]
+    },
+    "pancreas": {
+      "file": "models/pancreas.glb",
+      "bytes": 2839108,
+      "triangles": 38418,
+      "textures": [
+        "pancreas_albedo",
+        "pancreas_normal",
+        "pancreas_orm"
+      ],
+      "parts": [
+        "pan_head",
+        "pan_neck",
+        "pan_body",
+        "pan_tail",
+        "uncinate",
+        "pan_duct",
+        "common_duct",
+        "duodenum"
+      ]
+    },
+    "pancreas_stone": {
+      "file": "models/pancreas_stone.glb",
+      "bytes": 4246716,
+      "triangles": 38838,
+      "textures": [
+        "pancreas_albedo",
+        "pancreas_normal",
+        "pancreas_orm",
+        "stone_albedo",
+        "stone_normal",
+        "stone_orm"
+      ],
+      "parts": [
+        "pan_head",
+        "pan_neck",
+        "pan_body",
+        "pan_tail",
+        "uncinate",
+        "pan_duct",
+        "common_duct",
+        "duodenum",
+        "bile_stone"
+      ]
+    }
+  }
+}
