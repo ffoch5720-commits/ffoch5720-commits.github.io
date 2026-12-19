@@ -27,10 +27,13 @@ html{scroll-padding-top:0}
 .hero{z-index:1}
 .screen{z-index:2;opacity:0;visibility:hidden;pointer-events:none;will-change:opacity}
 .movie,.still,.shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;pointer-events:none}
-.movie,.still{transform:translateY(calc((1 - var(--cam,0)) * var(--lift-y,0px)))}
-.movie{opacity:0}
+.movie,.still{transform:translateY(calc((1 - var(--cam,0)) * var(--lift-y,0px) + var(--drift-y,0px))) scale(var(--drift-s,1))}
+.screen:not(.film-ready) .still{--drift-y:calc(var(--p2,0) * -28px);--drift-s:calc(1 + var(--p2,0) * .048)}
+.movie{opacity:0;transition:opacity .2s ease}
 @media(prefers-reduced-motion:no-preference){.screen .still{content:url(assets/noir-v5/act1_poster.webp)}}
 .movie.ready{opacity:1}
+.fload{position:absolute;left:0;right:0;top:0;height:2px;z-index:6;background:linear-gradient(90deg,rgba(212,163,89,.25),var(--gold));transform-origin:left;transform:scaleX(0);opacity:0;transition:opacity .25s ease;pointer-events:none}
+.fload.on{opacity:.92}
 .shade{background:linear-gradient(0deg,#060708e0,transparent 42%),radial-gradient(ellipse at 14% 86%,rgba(6,7,8,.68),transparent 42%),radial-gradient(ellipse at 51% 37%,transparent 34%,#06070850 66%,#060708ce)}
 .intro h1,.intro .kicker{text-shadow:0 1px 12px #020508a6}
 .intro,.bio,.explore{transform:translateY(var(--rise,0px));opacity:var(--copy-a,1);will-change:transform,opacity}
@@ -73,7 +76,7 @@ a:hover .arrow{transform:translateX(4px)}
 .next{color:var(--text);font-size:13px;padding-block:30px}
 .next div{display:flex;flex-wrap:wrap;gap:12px 24px}
 @media(min-aspect-ratio:16/9){
- .movie,.still{width:min(100%,calc(var(--screen-h)*16/9));left:50%;right:auto;transform:translate(-50%,calc((1 - var(--cam,0)) * var(--lift-y,0px)));object-fit:contain;object-position:center center;mask-image:linear-gradient(90deg,transparent,#000 14% 86%,transparent)}
+ .movie,.still{width:min(100%,calc(var(--screen-h)*16/9));left:50%;right:auto;transform:translate(-50%,calc((1 - var(--cam,0)) * var(--lift-y,0px) + var(--drift-y,0px))) scale(var(--drift-s,1));object-fit:contain;object-position:center center;mask-image:linear-gradient(90deg,transparent,#000 14% 86%,transparent)}
 }
 @media(min-width:901px) and (max-height:820px){
  #work{padding-block:98px 40px}
@@ -179,10 +182,11 @@ a:hover .arrow{transform:translateX(4px)}
 <main>
 <div class="film" id="film">
   <div class="stage" id="stage">
+    <i class="fload" id="fload" aria-hidden="true"></i>
     <section class="hero" aria-label="01 · Deploying Real AI">
       <img class="still" src="assets/noir-v5/act1_poster.webp" alt="" fetchpriority="high">
       <canvas class="movie" id="c1" width="1088" height="612" hidden aria-hidden="true"></canvas>
-      <video class="movie" id="v1" data-src="assets/noir-v5/act1_mouse.mp4" data-fwp="assets/noir-v5/act1_mobile.fwp" poster="assets/noir-v5/act1_poster.webp" muted playsinline preload="auto" aria-hidden="true"></video>
+      <video class="movie" id="v1" data-src="assets/noir-v5/act1_mouse.mp4" data-fwp="assets/noir-v5/act1_mobile.fwp" poster="assets/noir-v5/act1_poster.webp" muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" preload="auto" aria-hidden="true"></video>
       <div class="shade"></div>
       <div class="intro">
         <div class="kicker">FOCH · FORWARD DEPLOYED STRATEGIST</div>
@@ -198,7 +202,7 @@ a:hover .arrow{transform:translateX(4px)}
     <section class="screen" id="lift" aria-label="02 · 从演示到验收">
       <img class="still" src="assets/noir-v5/act2_poster.webp" alt="">
       <canvas class="movie" id="c2" width="1088" height="612" hidden aria-hidden="true"></canvas>
-      <video class="movie" id="v2" data-src="assets/noir-v5/act2_scroll.mp4" data-fwp="assets/noir-v5/act2_mobile.fwp" poster="assets/noir-v5/act1_poster.webp" muted playsinline preload="auto" aria-hidden="true"></video>
+      <video class="movie" id="v2" data-src="assets/noir-v5/act2_scroll.mp4" data-fwp="assets/noir-v5/act2_mobile.fwp" poster="assets/noir-v5/act1_poster.webp" muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page" preload="auto" aria-hidden="true"></video>
       <div class="shade"></div>
       <div class="beat one"><div class="micro">01 / FROM DEMO TO VERIFICATION</div><p>打破静态演示的重力</p></div>
       <div class="beat two"><div class="micro">02 / FIELD DEPLOYED</div><p>代码算真账<br>蒙眼守红线<br>3D 见真章</p></div>
@@ -270,7 +274,7 @@ a:hover .arrow{transform:translateX(4px)}
 <script>
 (()=>{
   const film=document.getElementById('film'),stage=document.getElementById('stage');
-  const hero=stage.querySelector('.hero'),screen=stage.querySelector('.screen'),beats=screen.querySelectorAll('.beat');
+  const hero=stage.querySelector('.hero'),screen=stage.querySelector('.screen'),beats=screen.querySelectorAll('.beat'),fload=document.getElementById('fload');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const clamp=x=>Math.max(0,Math.min(x,1));
   const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
@@ -280,10 +284,29 @@ a:hover .arrow{transform:translateX(4px)}
     /iPhone|iPad|iPod|Android|Mobile|MicroMessenger/i.test(navigator.userAgent)
   );
   const INIT_X=51/120;
-  let frame=0,last=0,target1=INIT_X,pos1=INIT_X,pos2=0,noBitmap=false;
+  let frame=0,last=0,target1=INIT_X,pos1=INIT_X,pos2=0,noBitmap=false,rotate=null,act2=null;
 
   function schedule(){
     if(!frame&&!reduced.matches&&!document.hidden)frame=requestAnimationFrame(draw);
+  }
+
+  function syncLoadBar(uNow){
+    if(!fload)return;
+    if(reduced.matches||!rotate||!act2){fload.classList.remove('on');return;}
+    const rect=film.getBoundingClientRect();
+    if(rect.bottom<=0){fload.classList.remove('on');return;}
+    const u=uNow!==undefined?uNow:clamp(-rect.top/Math.max(1,rect.height-innerHeight));
+    const st1=rotate.state(),st2=act2.state();
+    screen.classList.toggle('film-ready',st2.ready);
+    const activeSt=u>=.08?st2:st1;
+    const needGate=u>=.08?1:52;
+    if(!activeSt.ready&&!activeSt.failed&&activeSt.loading){
+      const prog=activeSt.mode==='pack'?clamp(Math.max(.06,activeSt.loadedFrames/Math.max(1,needGate))):0.35;
+      fload.classList.add('on');
+      fload.style.transform='scaleX('+prog.toFixed(3)+')';
+    }else{
+      fload.classList.remove('on');
+    }
   }
 
   async function decodeWebp(blob){
@@ -297,8 +320,14 @@ a:hover .arrow{transform:translateX(4px)}
       img.src=url;
       if(img.decode)await img.decode();
       else await new Promise((res,rej)=>{img.onload=res;img.onerror=rej});
+      // WKWebView/Safari 须在位图驻留 LRU 缓存期间保持 blob URL 有效，待淘汰时由 close() 释放
+      let closed=false;
+      img.close=()=>{if(!closed){closed=true;URL.revokeObjectURL(url);}};
       return img;
-    }finally{URL.revokeObjectURL(url)}
+    }catch(err){
+      URL.revokeObjectURL(url);
+      throw err;
+    }
   }
 
   // 桌面端走 fastdecode MP4 按帧去重寻帧；移动端/WKWebView（iOS Chrome/微信/Safari/低电量模式）走渐进式 WebP 帧包绘入 Canvas。
@@ -313,6 +342,8 @@ a:hover .arrow{transform:translateX(4px)}
 
     function fireReady(){
       if(!notified){notified=true;onFirstReady?.();}
+      syncLoadBar();
+      schedule();
     }
     function clearCache(){
       for(const bmp of cache.values())bmp.close?.();
@@ -328,6 +359,8 @@ a:hover .arrow{transform:translateX(4px)}
       video.removeAttribute('src');
       video.load();
       if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null;}
+      syncLoadBar();
+      schedule();
     }
     function syncVisibility(){
       if(mode==='pack'){video.hidden=true;canvas.hidden=false;}
@@ -380,14 +413,17 @@ a:hover .arrow{transform:translateX(4px)}
           if(paintSeq===seqBefore)paintBitmap(idx,bmp);
         }
       }catch{
-        if(myGen===gen){failed=true;cleanup();}
+        if(myGen===gen){
+          if(!isFile&&!triedFallback){triedFallback=true;cleanup();mode='video';failed=false;loadVideo();return;}
+          failed=true;cleanup();
+        }
       }finally{if(myGen===gen)decoding=false;}
     }
 
     async function loadPack(){
       if(loading||failed||reduced.matches||streamDone)return;
       loading=true;blobs=[];clearCache();
-      syncVisibility();
+      syncVisibility();syncLoadBar();
       const myGen=gen;
       const myCtrl=ctrl=new AbortController();
       const chunks=[];
@@ -441,7 +477,7 @@ a:hover .arrow{transform:translateX(4px)}
             added=true;
           }
           const minNeeded=Math.min(lens.cnt-1,Math.round(readyNorm*(lens.cnt-1)));
-          if(added&&(blobs.length>minNeeded||canvas.classList.contains('ready')))schedule();
+          if(added&&(blobs.length>minNeeded||canvas.classList.contains('ready')||blobs.length%8===0))schedule();
         }
       }
       try{
@@ -478,7 +514,7 @@ a:hover .arrow{transform:translateX(4px)}
     async function loadVideo(){
       if(loading||failed||reduced.matches||video.hasAttribute('src'))return;
       loading=true;
-      syncVisibility();
+      syncVisibility();syncLoadBar();
       const myGen=gen;
       const myCtrl=ctrl=new AbortController();
       try{
@@ -579,13 +615,13 @@ a:hover .arrow{transform:translateX(4px)}
     }
 
     render.warmup=warmup;
+    render.abortPending=()=>{if(loading&&!canvas.classList.contains('ready')&&!video.classList.contains('ready'))cleanup();};
     render.trimCache=()=>{if(cache.size>1){const keep=cache.get(curIdx);for(const [k,v] of cache){if(k!==curIdx)v.close?.();}cache.clear();if(keep)cache.set(curIdx,keep);}};
-    render.state=()=>({mode,totalFrames,curIdx,loadedFrames:blobs.length,streamDone,failed,ready:canvas.classList.contains('ready')||video.classList.contains('ready')});
+    render.state=()=>({mode,loading,totalFrames,curIdx,loadedFrames:blobs.length,streamDone,failed,ready:canvas.classList.contains('ready')||video.classList.contains('ready')});
     return render;
   }
 
-  let act2;
-  const rotate=createTrack('v1','c1',INIT_X,()=>{
+  rotate=createTrack('v1','c1',INIT_X,()=>{
     // 第一幕首帧就绪后立即后台预热第二幕，消除向下滚动时的首次等待
     setTimeout(()=>act2?.warmup(),60);
   });
@@ -600,7 +636,7 @@ a:hover .arrow{transform:translateX(4px)}
 
   function draw(now){
     frame=0;
-    if(reduced.matches)return;
+    if(reduced.matches){syncLoadBar(0);return;}
     const rect=film.getBoundingClientRect(),h=innerHeight;
     const span=Math.max(1,rect.height-h);
     const u=clamp(-rect.top/span);
@@ -614,12 +650,17 @@ a:hover .arrow{transform:translateX(4px)}
     hero.style.setProperty('--rise',(-Math.min(u,.24)*280).toFixed(1)+'px');
     stage.style.setProperty('--cam',smooth(.20,.44,u).toFixed(4));
     const rawCross=smooth(.08,.24,u);
-    const st2=act2.state();
-    const cross=(st2.ready||st2.failed)?rawCross:0;
+    const st1=rotate.state(),st2=act2.state();
+    screen.classList.toggle('film-ready',st2.ready);
+    // 慢网（如国内微信直连海外 GitHub）未下完帧包前不锁死第二幕：先以零跳变海报轻视差承接字幕与滑动，帧就绪即无缝接管
+    const cross=rawCross;
     const heroDone=cross>=.999;
     hero.style.visibility=heroDone?'hidden':'visible';
     hero.inert=u>=.18;
-    if(heroDone)rotate.trimCache();
+    if(heroDone){
+      if(!st1.ready&&st1.loading)rotate.abortPending();
+      else rotate.trimCache();
+    }
 
     screen.style.opacity=cross.toFixed(4);
     screen.style.visibility=cross>.001?'visible':'hidden';
@@ -642,13 +683,16 @@ a:hover .arrow{transform:translateX(4px)}
       pos2+=(pTarget-pos2)*(1-Math.exp(-dt/38));
       if(Math.abs(pos2-pTarget)<.0008)pos2=pTarget;
       else moving2=true;
+      screen.style.setProperty('--p2',pos2.toFixed(4));
       act2(pos2);
       caption(beats[0],pos2,.09,.47);
       caption(beats[1],pos2,.53,.93);
     }else if(u===0){
       pos2=0;
+      screen.style.setProperty('--p2','0');
       act2.trimCache();
     }
+    syncLoadBar(u);
     if(rect.bottom<=0){
       rotate.trimCache();
       act2.trimCache();
@@ -723,6 +767,7 @@ a:hover .arrow{transform:translateX(4px)}
   function motion(){
     hero.inert=false;
     for(const node of [hero,screen,...beats])node.removeAttribute('style');
+    syncLoadBar(0);
     if(!reduced.matches){
       rotate.warmup();
       schedule();
