@@ -230,11 +230,33 @@
       fail('模型未能打开。请检查网络或本地模型文件，也可以先试口腔正畸。');
     });
   }
+  const topicPartIds = {
+    heart: ['lv','rv','atrium_l','atrium_r','septum','mitral','tricuspid','aortic_valve','pulmonary_valve','papillary','aorta','pulmonary','cava','pulmonary_veins','coronary','cardiac_vein','epicardial_fat','plaque','infarct'],
+    liver: ['right_liver','left_liver','caudate','quadrate','ligament','portal','hepatic_artery','hepatic_vein','bile_duct','gallbladder'],
+    kidney: ['capsule','cortex','columns','pyramids','papillae','calyces','pelvis','ureter','renal_artery','renal_vein','stone'],
+    lungs: ['rul','rml','rll','lul','lll','trachea','rings','bronchi','bronchial_rings','lung_artery','lung_vein','bullae'],
+    knee: ['femur','tibia','fibula','patella','cartilage','meniscus_medial','meniscus_lateral','acl','pcl','collateral','exposure','osteophyte','tear','effusion'],
+    pancreas: ['pan_head','pan_neck','pan_body','pan_tail','uncinate','pan_duct','common_duct','duodenum','bile_stone']
+  };
+  function renderOfflineParts() {
+    const keys = topicPartIds[topic] || [];
+    const box = $('parts');
+    box.replaceChildren();
+    keys.forEach(k => {
+      if (!parts[k]) return;
+      const b = button(parts[k][0], () => {
+        for (const c of box.children) pressed(c, c === b);
+        explain(parts[k], '离线结构讲解');
+      }, false);
+      box.append(b);
+    });
+  }
   function fail(message) {
     $('loading').hidden = false;
     $('bar').hidden = true;
     $('message').textContent = message;
     $('retry').hidden = false;
+    if (!$('parts').children.length) renderOfflineParts();
   }
   for (const b of topics) b.onclick = () => selectTopic(b.dataset.topic);
   $('retry').onclick = display;

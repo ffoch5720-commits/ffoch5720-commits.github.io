@@ -26,11 +26,17 @@ h1,h2,h3,p,figure{margin:0}
 h1,h2,h3{font-weight:300;letter-spacing:-.04em;line-height:1.08;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
 h1{font-weight:200}
 b,strong,th{font-weight:400}
-p{color:var(--text);text-wrap:pretty}
-button,a{color:inherit;touch-action:manipulation;transition:background .22s,color .22s,border-color .22s}
+p,.bubble,.rx-item,.checks li,.hit-item,dd{text-wrap:pretty}
+p{color:var(--text)}
+code{font:400 .92em/1.4 var(--mono)}
+.nw{white-space:nowrap}
+button,a{color:inherit;touch-action:manipulation;transition:background .22s,color .22s,border-color .22s,opacity .15s}
 button{border:none;background:none;cursor:pointer;font:inherit;padding:0}
 a{text-decoration:none}
-button:hover,a:hover{color:#fff}
+button:active,a:active{opacity:.82}
+@media(hover:hover){
+ button:hover,a:hover{color:#fff}
+}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 ::selection{background:var(--ink);color:var(--black)}
 img{display:block;max-width:100%}
@@ -46,12 +52,18 @@ img{display:block;max-width:100%}
 nav,.copy,.btn,.kicker,.micro,.links a{font:400 11px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase}
 nav{display:flex;align-items:stretch;background:rgba(8,10,14,.72);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 nav a,.copy,.btn{display:flex;align-items:center;justify-content:center;min-height:44px;padding-inline:clamp(12px,1.55vw,32px)}
-nav a{color:var(--text);white-space:nowrap}
+nav a{position:relative;color:var(--muted);white-space:nowrap}
 nav [aria-current]{color:var(--ink)}
+nav [aria-current]::after{content:"";position:absolute;inset:auto clamp(6px,1.1vw,18px) 0;height:1px;background:var(--gold)}
 .copy,.btn{background:white;color:var(--black)}
 .copy{margin:-1px;padding-inline:clamp(18px,2vw,40px)}
+.top.scrolled .copy{background:#0c0e12f0;color:var(--ink);border:1px solid rgba(255,255,255,.24)}
 .btn{width:fit-content;max-width:100%;gap:24px;min-height:52px;padding-inline:24px}
-.copy:hover,.btn:hover{background:#dedfe2;color:black}
+.btn.outline{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.26)}
+@media(hover:hover){
+ .copy:hover,.btn:hover{background:#dedfe2;color:black}
+ .top.scrolled .copy:hover,.btn.outline:hover{background:var(--ink);color:var(--black);border-color:var(--ink)}
+}
 #toast{position:fixed;z-index:12;right:var(--edge);top:84px;font-size:13px;background:var(--paper);border:var(--rule);padding:12px 20px}
 #toast:empty{display:none}
 .progress{position:fixed;z-index:20;inset:0 0 0 auto;width:2px;background:#ffffff10;pointer-events:none}
@@ -105,9 +117,11 @@ input[type=range]::-moz-range-track,input[type=range]::-moz-range-progress{backg
 input[type=range]::-moz-range-thumb{width:5px;height:18px;border:0;border-radius:0;background:var(--gold)}
 
 /* 书写面：随内容增高，不留拖拽角标；聚焦只提亮一圈发丝线 */
-textarea{display:block;resize:none;field-sizing:content;width:100%;min-height:212px;max-height:420px;padding:20px 22px;border:var(--rule);outline:none;font:300 16px/1.85 var(--display);background:var(--paper);color:var(--ink);caret-color:var(--gold);scrollbar-width:thin;scrollbar-color:#3a3d44 transparent;transition:border-color .25s,background .25s}
+textarea{display:block;resize:none;field-sizing:content;width:100%;min-height:212px;max-height:420px;padding:20px 22px;border:1px solid rgba(255,255,255,.24);outline:none;font:300 16px/1.85 var(--display);background:var(--paper);color:var(--ink);caret-color:var(--gold);scrollbar-width:thin;scrollbar-color:#3a3d44 transparent;transition:border-color .25s,background .25s}
 textarea::placeholder{color:var(--muted);opacity:1}
-textarea:hover{border-color:rgba(255,255,255,.2)}
+@media(hover:hover){
+ textarea:hover{border-color:rgba(255,255,255,.36)}
+}
 textarea:is(:focus,:focus-visible){outline:none;border-color:rgba(255,255,255,.5);background:#0f1217}
 textarea+.note{margin-top:14px;font-size:13px}
 
@@ -157,7 +171,7 @@ textarea+.note{margin-top:14px;font-size:13px}
  .flow{grid-template-columns:1fr;gap:26px}
  .rail{gap:8px}
  nav,.copy{font-size:10px;letter-spacing:.02em}
- nav a,.copy{padding-inline:clamp(2px,1.35vw,10px);min-height:40px}
+ nav a,.copy{padding-inline:clamp(4px,1.45vw,10px);min-height:44px}
 }
 @media(max-width:640px){
  :root{--edge:5vw}

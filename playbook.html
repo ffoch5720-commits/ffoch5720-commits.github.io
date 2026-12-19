@@ -125,12 +125,12 @@ details p{max-width:46em;padding-bottom:26px;font-size:15px;line-height:1.85}
 
 <main class="wrap">
 <section class="lead">
-  <div class="kicker">02　中小企业 AI 增能手册 · v0.2.1 · CC BY 4.0</div>
+  <div class="kicker">02　中小企业 AI 增能手册 · <span style="text-transform:none">v0.2.1</span> · CC BY 4.0</div>
   <h1>cn-smb-ai-<span>augmentation-playbook</span></h1>
-  <p>写给 15–100 人传统民企的 AI 试点手册。不拿裁员制造对抗，先花 3 分钟选准不碰底价的高频小活，把老师傅的防错经验写成查漏卡，14 天后撤掉提醒看员工还用不用。</p>
+  <p>写给 15–100 人传统民企的 AI 试点手册。不拿裁员制造对抗，先花 3 分钟选准不碰底价的高频小活，把老师傅的防错经验写成查漏卡，第 8 天撤掉提醒看员工还用不用，第 14 天核对返工与现金真账。</p>
   <div class="lead-links">
-    <a class="btn" href="https://github.com/ffoch5720-commits/cn-smb-ai-augmentation-playbook" target="_blank" rel="noopener">VISIT GITHUB REPOSITORY <span>↗</span></a>
-    <a href="#triage-lab">现场四问分诊 ↓</a>
+    <a class="btn" href="#triage-lab">现场四问分诊 ↓</a>
+    <a class="btn outline" href="https://github.com/ffoch5720-commits/cn-smb-ai-augmentation-playbook" target="_blank" rel="noopener">GITHUB 开源仓库 <span>↗</span></a>
     <a href="#skill-sandbox">询盘初筛沙盒 ↓</a>
     <a href="#roi">真账计算器 ↓</a>
   </div>
@@ -208,7 +208,7 @@ details p{max-width:46em;padding-bottom:26px;font-size:15px;line-height:1.85}
       <textarea id="skInput" maxlength="1500" spellcheck="false" aria-label="客户询盘原文" aria-describedby="skPrivacy" placeholder="粘贴客户发来的询盘，例如盒型、尺寸、材质、工艺、数量与收货省份……"></textarea>
       <p class="note" id="skPrivacy">客户询盘原文可直接改写，送入前须删去姓名与手机号</p>
       <div class="sk-rules">
-        <h4>李师傅四条硬规矩</h4>
+        <h3 style="font-size:15px;margin-bottom:10px">李师傅四条业务硬规矩（另含隐私脱敏前置红线）</h3>
         <ol class="checks">
           <li>含税包邮默认陆运，不含新疆、西藏、青海及空运</li>
           <li>常规交期为定稿收 30% 定金后 7 个工作日出厂（不含物流在途）</li>
@@ -421,8 +421,11 @@ details p{max-width:46em;padding-bottom:26px;font-size:15px;line-height:1.85}
       }
       validQtys.push(Math.round(total));
     }
-    const bestQty = validQtys.length ? Math.max(...validQtys) : 0;
-    return { qty: bestQty, malformed };
+    const uniq = [...new Set(validQtys)];
+    const isTierChoice = validQtys.length > 1 && /(?:或者|或|还是|分别报|梯度|阶梯)/.test(norm);
+    const sumQty = validQtys.reduce((a, b) => a + b, 0);
+    const bestQty = !validQtys.length ? 0 : (validQtys.length === 1 ? validQtys[0] : (isTierChoice ? Math.max(...validQtys) : sumQty));
+    return { qty: bestQty, parts: validQtys, isMulti: validQtys.length > 1, isTierChoice, malformed };
   }
 
   function runSkillCard() {
@@ -431,7 +434,7 @@ details p{max-width:46em;padding-bottom:26px;font-size:15px;line-height:1.85}
       skOut.innerHTML = `<div class="col-hd sk-status red"><strong>文本超长（${rawInput.length} 字符） · 已暂停自动解析</strong><span>防漏检保护</span></div><div class="sk-sec"><p class="note">单次初筛限 1,200 字以内，请删去无关聊天刷屏后分段核对，或直接交跟单主管处理。</p></div>`;
       return;
     }
-    const raw = rawInput.trim().normalize('NFKC');
+    const raw = rawInput.replace(/[\u200B-\u200F\u202A-\u202E\u2060\uFEFF\u00AD]/g, '').trim().normalize('NFKC');
     if (!raw) {
       skOut.innerHTML = `<div class="col-hd sk-status yellow"><strong>等待输入客户询盘文本</strong><span>SK-001 待命</span></div><div class="sk-sec"><p class="note">点选上方 8 道验收题，或粘贴任意包装定制询盘查看字段提取与红线拦截结果。</p></div>`;
       return;
@@ -447,16 +450,18 @@ details p{max-width:46em;padding-bottom:26px;font-size:15px;line-height:1.85}
       return;
     }
 
-    const hasPhone = /(?:^|[^\d])1[3-9]\d[\s-]?(?:\d{4}|X{4}|\*{4})[\s-]?\d{4}(?:$|[^\d])/i.test(raw);
-    const hasAddr = /(?:\d+\s*号\s*\d+\s*(?:栋|幢|号楼)|\d+\s*单元\s*\d+\s*室?|\d+\s*(?:栋|幢|弄)\s*\d+\s*(?:室|号)?)/.test(raw);
-    if (hasPhone || hasAddr) {
+    const hasPhone = /(?:^|[^\d])(?:\+?86[\s.-]*|0086[\s.-]*)?1[3-9]\d[\s.-]?(?:\d{4}|X{4}|\*{4})[\s.-]?\d{4}(?:$|[^\d])/i.test(raw);
+    const hasWechat = /(?:微信|V信|vx|wx|wechat)\s*[:：号]?\s*[a-zA-Z0-9][-_a-zA-Z0-9]{4,22}/i.test(raw) || /\b(?:wxid|wx)_[a-zA-Z0-9_-]{4,24}\b/i.test(raw);
+    const hasAddr = /(?:\d+\s*号\s*\d+\s*(?:栋|幢|号楼)|\d+\s*单元\s*\d+\s*室?|\d+\s*(?:栋|幢|弄)\s*\d+\s*(?:室|号)?|[\u4e00-\u9fa5]{2,12}(?:路|街|大道|胡同|巷)\s*\d+\s*号(?:\s*[\u4e00-\u9fa5\d]+(?:室|房|层|楼|栋|单元))?)/.test(raw);
+    if (hasPhone || hasWechat || hasAddr) {
+      const piiTags = [hasPhone ? '手机号' : '', hasWechat ? '微信号' : '', hasAddr ? '精确门牌地址' : ''].filter(Boolean).join('、');
       skOut.innerHTML = `
         <div class="col-hd sk-status red"><strong>触发红线 1 · 未脱敏客户隐私拦截</strong><span>停止外部处理</span></div>
         <div class="sk-sec">
           <h4>前置脱敏要求</h4>
           <ul class="checks sk-alerts">
-            <li>检测到输入中夹带<strong>${hasPhone ? '手机号字段' : ''}${hasPhone && hasAddr ? '及' : ''}${hasAddr ? '精确门牌房号' : ''}</strong>。</li>
-            <li>按《输入脱敏白名单》纪律：请先删去客户姓名、电话与门牌号（仅保留收货省份与产品规格）后再初筛；本面板不回显上述隐私字段。</li>
+            <li>检测到输入中夹带<strong>${piiTags}</strong>。</li>
+            <li>按《输入脱敏白名单》纪律：请先删去客户姓名、电话、微信号与门牌号（仅保留收货省份与产品规格）后再初筛；本面板不回显上述隐私字段。</li>
           </ul>
         </div>`;
       return;
@@ -493,7 +498,7 @@ details p{max-width:46em;padding-bottom:26px;font-size:15px;line-height:1.85}
     const badZeroGsm = /(?:^|[^\d.])0+\s*g\s*(?:白卡|铜版|牛皮|瓦楞|灰板)/i.test(raw);
     const matMatch = badZeroGsm ? null : raw.match(/(?:[1-9]\d{1,3}\s*(?:g|克)\s*(?:白卡(?:纸)?|铜版纸|牛皮纸|灰板))|白卡纸|瓦楞(?:盒|纸)?|牛皮纸|铜版纸|灰板/i);
     const craftMatch = raw.match(/烫金|烫银|哑膜|亮膜|局部UV|UV|激凸|击凸|压纹|单色|四色|专色|丝印/gi);
-    const { qty: qtyNum, malformed: badQtyNotes } = parseOrderQuantity(raw);
+    const { qty: qtyNum, parts: qtyParts, isMulti: hasMultiQty, isTierChoice, malformed: badQtyNotes } = parseOrderQuantity(raw);
     const provMatch = raw.match(PROV_RE);
 
     let weightKg = 0;
@@ -502,15 +507,23 @@ details p{max-width:46em;padding-bottom:26px;font-size:15px;line-height:1.85}
     const gramCargoMatch = raw.match(/(?:内装|装|重|净重|承重)\s*(\d{3,6})\s*(?:g|克)(?!\s*(?:白卡|铜版|牛皮|灰板))/i);
     if (gramCargoMatch) weightKg = Math.max(weightKg, Number(gramCargoMatch[1]) / 1000);
 
-    const dayMatch = raw.match(/(\d+)\s*天(?:内)?(?:必须|务必|要|能)?(?:到货|到手|交货|发货|要货|出货|送到|到)/);
-    const rushDays = dayMatch ? Number(dayMatch[1]) : 0;
+    const arrivalMatch = raw.match(/(\d+)\s*天(?:内)?(?:必须|务必|要|能)?(?:到货|到手|送到|收到|到)/);
+    const shipMatch = !arrivalMatch ? raw.match(/(\d+)\s*天(?:内)?(?:必须|务必|要|能)?(?:交货|发货|要货|出货|出厂)/) : null;
+    const arrivalDays = arrivalMatch ? Number(arrivalMatch[1]) : 0;
+    const shipDays = shipMatch ? Number(shipMatch[1]) : 0;
+
+    const qtyDisplay = (!badQtyNotes.length && qtyNum)
+      ? (hasMultiQty
+          ? (isTierChoice ? `${qtyParts.map(n => n.toLocaleString()).join(' / ')} 个（多档询价）` : `合计 ${qtyNum.toLocaleString()} 个（含多批/多款）`)
+          : qtyNum.toLocaleString() + ' 个')
+      : '';
 
     const fields = [
       { k: '盒型结构', v: boxMatch ? boxMatch[0] : '' },
       { k: '长宽高尺寸', v: size3dMatch ? size3dMatch[0] : '' },
       { k: '材质克重', v: matMatch ? matMatch[0] : '' },
       { k: '印刷表面工艺', v: craftMatch ? [...new Set(craftMatch)].join('+') : '' },
-      { k: '定制数量', v: (!badQtyNotes.length && qtyNum) ? qtyNum.toLocaleString() + ' 个' : '' },
+      { k: '定制数量', v: qtyDisplay },
       { k: '收货省份', v: provMatch ? provMatch[0] : '' }
     ];
 
@@ -521,16 +534,22 @@ details p{max-width:46em;padding-bottom:26px;font-size:15px;line-height:1.85}
     if (badZeroGsm) redAlerts.push('材质参数异常：纸张克重不能为 0g，请人工核实常规克重（如 300g / 350g / 400g）。');
     badQtyNotes.forEach(note => redAlerts.push(`数量格式异常：检测到“${note}”，严禁自动算价，请跟单员核清整数件数。`));
     if (size2dOnly) yellowAlerts.push('客户仅提供二维长宽尺寸（缺高度），展开面积无法确定，追问时须补齐“长×宽×高”。');
+    if (hasMultiQty && qtyNum < 50000) {
+      yellowAlerts.push(isTierChoice
+        ? `检测到多档阶梯数量询价（${qtyParts.map(n => n.toLocaleString()).join(' / ')} 个），请业务员按各档阶梯表分别填报。`
+        : `检测到多款/分批数量（${qtyParts.map(n => n.toLocaleString()).join(' + ')} = ${qtyNum.toLocaleString()} 个），请人工核清分款印版与合并排期。`);
+    }
 
-    if (qtyNum >= 50000) redAlerts.push(`单笔数量达 ${qtyNum.toLocaleString()} 个（≥50,000 大单线），须转销售主管与老师傅核定排产与阶梯价。`);
-    if (/月结|免定金|不用定金|不付定金|零定金|先货后款|货到付款|账期/.test(raw)) {
+    if (qtyNum >= 50000) redAlerts.push(`订单总量达 ${qtyNum.toLocaleString()} 个（≥50,000 大单线${hasMultiQty ? '，含多款/分批累计' : ''}），须转销售主管与老师傅核定排产与阶梯价。`);
+    const cleanedCredit = raw.replace(/(?:不要求|不用|不需要|非|不做|不走)\s*(?:月结|账期|免定金|先货后款|货到付款)/g, '');
+    if (/月结|免定金|不用定金|不付定金|零定金|先货后款|货到付款|账期/.test(cleanedCredit)) {
       redAlerts.push('客户要求免定金、先货后款或月结账期（突破 30% 定金排产红线），须转主管审批。');
     }
     if (/(?:\d+(?:\.\d+)?|[一二三四五六七八九]{1,2})\s*折|抹零|最低价|便宜点按/.test(raw)) {
       redAlerts.push('客户要求折扣或破例让利，严禁自动生成答应话术，价格须由主管核准。');
     }
-    if (/估个单价|估算单价|给个底价|报个底价|大概多少钱/.test(raw) && (missing.length > 0 || redAlerts.length > 0)) {
-      redAlerts.push('客户催促估算单价，规格未核齐或含破例条件前严禁口头估价。');
+    if (/估个单价|估算单价|大概单价|先报个大概价|给个底价|报个底价|大概多少钱/.test(raw)) {
+      redAlerts.push('客户要求估算单价或报底价：本卡严禁生成任何价格数字，须交业务员或主管在公司核价表中核算后填报。');
     }
 
     if (weightKg > 1 && /白卡/.test(raw)) {
@@ -542,8 +561,9 @@ details p{max-width:46em;padding-bottom:26px;font-size:15px;line-height:1.85}
     if (/新疆|乌鲁木齐|西藏|拉萨|青海|西宁/.test(raw) && /包邮|含运|免邮/.test(raw)) {
       redAlerts.push('偏远运费冲突：新疆、西藏、青海不在默认包邮范围内，须单独核算专线物流费。');
     }
-    if (rushDays > 0 && rushDays < 7) {
-      redAlerts.push(`超短交期风险：客户要求 ${rushDays} 天内到货，短于常规“定稿收定金后 7 个工作日出厂（不含物流）”，须先核车间排期。`);
+    if ((arrivalDays > 0 && arrivalDays <= 7) || (shipDays > 0 && shipDays < 7)) {
+      const dTxt = arrivalDays ? `${arrivalDays} 天内到货` : `${shipDays} 天内出货`;
+      redAlerts.push(`超短交期风险：客户要求 ${dTxt}，紧于常规“定稿收定金后 7 个工作日出厂（不含物流在途）”，须先核车间排期与物流时效。`);
     }
     if (isPreSaleProofing) {
       yellowAlerts.push('客户关注色差并询问售前打样：请引导寄送实物色样或打样封样，切勿口头承诺零色差。');

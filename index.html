@@ -18,16 +18,22 @@
 <style>
 html{scroll-padding-top:0}
 .top{position:fixed;inset:0 0 auto}
-.film{position:relative;isolation:isolate}
-.hero,.screen{height:var(--screen-h);position:sticky;top:0;overflow:hidden;background:var(--black)}
-.hero{touch-action:pan-y pinch-zoom}
+.top:not(.scrolled) nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(8,10,14,.86)}
+.progress::after{display:none}
+#pbar{display:block;height:100%;transform-origin:top;transform:scaleY(0);background:var(--gold);will-change:transform}
+.film{position:relative;height:calc(var(--screen-h)*3.15);isolation:isolate}
+.stage{--lift-y:0px;height:var(--screen-h);position:sticky;top:0;overflow:hidden;background:var(--black);touch-action:pan-y pinch-zoom}
+.hero,.screen{position:absolute;inset:0;overflow:hidden;background:var(--black)}
+.hero{z-index:1}
+.screen{z-index:2;opacity:0;visibility:hidden;pointer-events:none;will-change:opacity}
 .movie,.still,.shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;pointer-events:none}
+.movie,.still{transform:translateY(calc((1 - var(--cam,0)) * var(--lift-y,0px)))}
 .movie{opacity:0}
 @media(prefers-reduced-motion:no-preference){.screen .still{content:url(assets/noir-v5/act1_poster.webp)}}
 .movie.ready{opacity:1}
 .shade{background:linear-gradient(0deg,#060708e0,transparent 42%),radial-gradient(ellipse at 14% 86%,rgba(6,7,8,.68),transparent 42%),radial-gradient(ellipse at 51% 37%,transparent 34%,#06070850 66%,#060708ce)}
 .intro h1,.intro .kicker{text-shadow:0 1px 12px #020508a6}
-.intro,.bio,.explore{transform:translateY(var(--rise,0px))}
+.intro,.bio,.explore{transform:translateY(var(--rise,0px));opacity:var(--copy-a,1);will-change:transform,opacity}
 .intro,.bio,.explore,.beat{position:absolute;z-index:1}
 .intro,.beat.one{left:var(--edge);bottom:8%}
 .intro h1{font-size:min(6.5vw,calc(var(--screen-h)*.123));line-height:.98;margin:18px 0 20px -.045em;letter-spacing:-.04em}
@@ -41,16 +47,15 @@ html{scroll-padding-top:0}
 .arrow{font:300 20px var(--display);transition:transform .28s}
 a:hover .arrow{transform:translateX(4px)}
 .drag{display:none}
-.lift{height:calc(var(--screen-h)*2.15);position:relative;pointer-events:none}
-.screen{opacity:0}
 .screen .shade{background:linear-gradient(0deg,var(--black),transparent 25%),radial-gradient(ellipse,transparent 45%,#06070880)}
-.beat{opacity:0;text-shadow:0 2px 16px #000}
+.beat{opacity:0;text-shadow:0 2px 16px #000;will-change:transform,opacity}
 .beat.one{bottom:14%}
 .beat.two{top:52%}
 .beat p{font-size:clamp(28px,3.55vw,72px);line-height:1.08;letter-spacing:-.04em;color:var(--ink);margin-top:16px;font-weight:200}
 .beat.two p{font-size:clamp(22px,2.1vw,48px);line-height:1.34}
 @media(min-width:1051px){
  .beat.two{top:48%}
+ .movie,.still{top:28px;height:calc(100% - 28px)}
 }
 #work{min-height:var(--screen-h);display:flex;flex-direction:column;justify-content:center;padding-block:clamp(100px,9vw,162px) 68px}
 .statement{font-size:clamp(36px,4.36vw,88px);line-height:1.08;font-weight:200;text-wrap:balance;word-break:normal;margin:32px 0 clamp(58px,7vw,124px)}
@@ -68,7 +73,7 @@ a:hover .arrow{transform:translateX(4px)}
 .next{color:var(--text);font-size:13px;padding-block:30px}
 .next div{display:flex;flex-wrap:wrap;gap:12px 24px}
 @media(min-aspect-ratio:16/9){
- .movie,.still{object-fit:contain;object-position:center center;mask-image:linear-gradient(90deg,transparent,#000 18% 82%,transparent)}
+ .movie,.still{width:min(100%,calc(var(--screen-h)*16/9));left:50%;right:auto;transform:translate(-50%,calc((1 - var(--cam,0)) * var(--lift-y,0px)));object-fit:contain;object-position:center center;mask-image:linear-gradient(90deg,transparent,#000 14% 86%,transparent)}
 }
 @media(min-width:901px) and (max-height:820px){
  #work{padding-block:98px 40px}
@@ -80,8 +85,7 @@ a:hover .arrow{transform:translateX(4px)}
 @media(max-width:1050px){
  .projects{gap:2.5vw}
  .bio{top:57%;font-size:12px;line-height:1.55;text-shadow:0 1px 5px #000,0 1px 14px #000}
- .movie,.still{object-position:center center}
- .hero .movie,.hero .still{top:54px;height:calc(100% - 54px);mask-image:linear-gradient(transparent,#000 9% 85%,transparent)}
+ .movie,.still{top:54px;height:calc(100% - 54px);object-position:center center;mask-image:linear-gradient(transparent,#000 14% 86%,transparent)}
  .hero .shade{background:linear-gradient(0deg,#060708da,transparent 58%),linear-gradient(90deg,#060708c9,transparent 45% 60%,#060708d9)}
  .beat.two{top:auto;bottom:11%}
 }
@@ -95,14 +99,13 @@ a:hover .arrow{transform:translateX(4px)}
  .intro .kicker{font-size:10px;letter-spacing:.1em}
 }
 @media(min-width:1051px) and (max-width:1180px){
- .hero .movie,.hero .still{top:44px;height:calc(100% - 44px);mask-image:linear-gradient(transparent,#000 9% 85%,transparent)}
+ .movie,.still{top:44px;height:calc(100% - 44px);mask-image:linear-gradient(transparent,#000 12% 86%,transparent)}
 }
 @media(min-width:641px) and (max-aspect-ratio:6/5){
- .hero .movie,.hero .still{top:68px;height:min(calc(100% - 68px),87vw)}
+ .movie,.still{top:68px;height:min(calc(100% - 68px),87vw)}
 }
 @media(max-aspect-ratio:6/5){
-
- .screen .movie,.screen .still{height:min(100%,104vw);top:50%;transform:translateY(-50%);mask-image:linear-gradient(transparent,#000 10% 85%,transparent)}
+ .movie,.still{height:min(100%,104vw);top:calc((var(--screen-h) - min(var(--screen-h),104vw))*.5);mask-image:linear-gradient(transparent,#000 18% 85%,transparent)}
  .hero .shade{background:linear-gradient(0deg,var(--black) 8%,#06070877 32%,transparent 55%)}
  .bio{top:auto;bottom:23%}
  .beat.one,.beat.two{top:auto;bottom:9%}
@@ -111,7 +114,8 @@ a:hover .arrow{transform:translateX(4px)}
  .drag{display:inline}.move{display:none}
 }
 @media(max-width:640px) and (orientation:portrait){
- .hero .movie,.hero .still{top:max(56px,calc(54% - 99vw));height:min(56%,108vw);mask-image:linear-gradient(transparent,#000 7% 76%,transparent);object-position:center center}
+ .stage{--lift-y:calc(max(56px,var(--screen-h)*.54 - 99vw) - (var(--screen-h) - min(var(--screen-h)*.58,106vw))*.46)}
+ .movie,.still{top:calc((var(--screen-h) - min(var(--screen-h)*.58,106vw))*.46);height:min(calc(var(--screen-h)*.58),106vw);mask-image:linear-gradient(transparent,#000 18% 80%,transparent);object-position:center center}
  .hero .shade{background:linear-gradient(0deg,var(--black) 31%,transparent 58%)}
  .intro{bottom:24%}
  .intro h1{font-size:min(16vw,calc(var(--screen-h)*.084));margin:12px 0}
@@ -143,9 +147,11 @@ a:hover .arrow{transform:translateX(4px)}
  .hero .shade{background:linear-gradient(0deg,#060708e6,transparent 48%),linear-gradient(90deg,#060708d6,transparent 34% 68%,#060708d6)}
 }
 @media(prefers-reduced-motion:reduce){
- .movie,.explore .micro{display:none}
- .hero,.screen{position:relative}
- .lift{height:auto}.screen,.beat{opacity:1}
+ .movie,.explore .micro{display:none!important}
+ .film,.stage{height:auto;position:static}
+ .hero,.screen{position:relative;height:var(--screen-h);opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+ .intro,.bio,.explore{transform:none!important;opacity:1!important}
+ .beat{opacity:1!important;transform:none!important}
  .beat.one{top:15%;bottom:auto}.beat.two{bottom:10%;top:auto}
 }
 @media print{
@@ -169,42 +175,44 @@ a:hover .arrow{transform:translateX(4px)}
   </div>
 </header>
 <div id="toast" role="status"></div>
-<div class="progress" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i id="pbar"></i></div>
 <main>
-<div class="film">
-  <section class="hero" aria-label="01 · Deploying Real AI">
-    <img class="still" src="assets/noir-v5/act1_poster.webp" alt="" fetchpriority="high">
-    <video class="movie" id="v1" data-src="assets/noir-v5/act1_mouse.mp4" poster="assets/noir-v5/act1_poster.webp" muted playsinline preload="auto" aria-hidden="true"></video>
-    <div class="shade"></div>
-    <div class="intro">
-      <div class="kicker">FOCH · FORWARD DEPLOYED STRATEGIST</div>
-      <h1>Deploying<br>Real AI</h1>
-      <p>让企业 AI，从演示走向真账验收</p>
-    </div>
-    <p class="bio">八年高客单销售与培训一线实战。<br>医疗销售合规评测、中小企业 AI 增能，<br>以及交互式 3D 解剖教学。</p>
-    <div class="explore">
-      <span class="micro"><span class="move">MOVE CURSOR TO ROTATE</span><span class="drag">DRAG HORIZONTALLY</span></span>
-      <a class="btn" href="#lift">EXPLORE WORK <span class="arrow">→</span></a>
-    </div>
-  </section>
-  <section class="lift" id="lift" aria-label="02 · 从演示到验收">
-    <div class="screen">
+<div class="film" id="film">
+  <div class="stage" id="stage">
+    <section class="hero" aria-label="01 · Deploying Real AI">
+      <img class="still" src="assets/noir-v5/act1_poster.webp" alt="" fetchpriority="high">
+      <canvas class="movie" id="c1" width="1088" height="612" hidden aria-hidden="true"></canvas>
+      <video class="movie" id="v1" data-src="assets/noir-v5/act1_mouse.mp4" data-fwp="assets/noir-v5/act1_mobile.fwp" poster="assets/noir-v5/act1_poster.webp" muted playsinline preload="auto" aria-hidden="true"></video>
+      <div class="shade"></div>
+      <div class="intro">
+        <div class="kicker">FOCH · FORWARD DEPLOYED STRATEGIST</div>
+        <h1>Deploying<br>Real AI</h1>
+        <p>让企业 AI，从演示走向真账验收</p>
+      </div>
+      <p class="bio">八年高客单销售与培训一线实战。<br>医疗销售合规评测、中小企业 AI 增能，<br>以及交互式 3D 解剖教学。</p>
+      <div class="explore">
+        <span class="micro"><span class="move">MOVE CURSOR TO ROTATE</span><span class="drag">DRAG HORIZONTALLY</span></span>
+        <a class="btn" href="#lift">EXPLORE WORK <span class="arrow">→</span></a>
+      </div>
+    </section>
+    <section class="screen" id="lift" aria-label="02 · 从演示到验收">
       <img class="still" src="assets/noir-v5/act2_poster.webp" alt="">
-      <video class="movie" id="v2" data-src="assets/noir-v5/act2_scroll.mp4" poster="assets/noir-v5/act1_poster.webp" muted playsinline preload="auto" aria-hidden="true"></video>
+      <canvas class="movie" id="c2" width="1088" height="612" hidden aria-hidden="true"></canvas>
+      <video class="movie" id="v2" data-src="assets/noir-v5/act2_scroll.mp4" data-fwp="assets/noir-v5/act2_mobile.fwp" poster="assets/noir-v5/act1_poster.webp" muted playsinline preload="auto" aria-hidden="true"></video>
       <div class="shade"></div>
       <div class="beat one"><div class="micro">01 / FROM DEMO TO VERIFICATION</div><p>打破静态演示的重力</p></div>
       <div class="beat two"><div class="micro">02 / FIELD DEPLOYED</div><p>代码算真账<br>蒙眼守红线<br>3D 见真章</p></div>
-    </div>
-  </section>
+    </section>
+  </div>
 </div>
 <section class="wrap" id="work">
   <div class="kicker">03 — PRACTICE / FOCH</div>
-  <h2 class="statement">我是 foch，前线部署策略师。<span>八年高客单销售与培训实战，用跨模型蒙眼评测、确定性算账与 3D 交互，把企业 AI 从概念演示推向真账验收。</span></h2>
+  <h2 class="statement">我是 foch，<span class="nw">前线部署策略师</span>。<span>八年高客单销售与培训实战，用跨模型盲评实测、确定性算账与 3D 交互，把企业 AI 从概念演示推向真账验收。</span></h2>
   <div class="projects">
     <article>
       <div class="micro">01 / COMPLIANCE BENCH</div>
       <h3>cn-health-sales-<br>compliance-bench</h3>
-      <p><span>7 款模型 251 轮蒙眼实测 · 6 款主力可用率 0% → 96.3%，</span><span>附在线话术拦截台</span></p>
+      <p><span>7 款模型 251 轮盲评实测 · 加规则后 6 款主力 <span class="nw">103/107 可用（96.3%）</span>，</span><span>附在线话术拦截台</span></p>
       <div class="links"><a href="bench.html">进入评测与实测 →</a><a href="https://github.com/ffoch5720-commits/cn-health-sales-compliance-bench" target="_blank" rel="noopener">GITHUB ↗</a></div>
     </article>
     <article>
@@ -228,22 +236,26 @@ a:hover .arrow{transform:translateX(4px)}
 </footer>
 <script>
 (()=>{
-  const root=document.documentElement,topbar=document.querySelector('.top'),work=document.querySelector('#work');
-  function progress(){
-    const total=root.scrollHeight-innerHeight;
-    root.style.setProperty('--read',total?Math.min(1,Math.max(0,scrollY/total)):0);
-    // 影片段不铺黑幕，免得切掉人物头顶。正文滚到顶栏下方时才需要。
-    topbar.classList.toggle('scrolled',work.getBoundingClientRect().top<topbar.offsetHeight);
-  }
-  function fit(){
+  const root=document.documentElement,topbar=document.querySelector('.top'),work=document.querySelector('#work'),pbar=document.getElementById('pbar');
+  let maxScroll=1,topH=76,workTop=2200;
+  function measure(){
+    topH=topbar.offsetHeight;
     root.style.setProperty('--screen-h',innerHeight+'px');
-    root.style.setProperty('--top-h',(topbar.offsetHeight+12)+'px');
-    progress();
+    root.style.setProperty('--top-h',(topH+12)+'px');
+    maxScroll=Math.max(1,root.scrollHeight-innerHeight);
+    workTop=work.getBoundingClientRect().top+scrollY;
+    syncBar();
   }
-  fit();
-  addEventListener('resize',fit);
-  addEventListener('scroll',progress,{passive:true});
-  new ResizeObserver(progress).observe(document.body);
+  function syncBar(){
+    const y=scrollY;
+    pbar.style.transform='scaleY('+(maxScroll?Math.min(1,Math.max(0,y/maxScroll)):0).toFixed(4)+')';
+    // 影片段不铺黑幕，免得切掉人物头顶。正文滚到顶栏下方时才需要。
+    topbar.classList.toggle('scrolled',workTop-y<topH);
+  }
+  measure();
+  addEventListener('resize',measure);
+  addEventListener('scroll',syncBar,{passive:true});
+  new ResizeObserver(measure).observe(document.body);
   let hideToast;
   document.querySelector('.copy').onclick=async()=>{
     const email='ffoch5720@gmail.com',toast=document.querySelector('#toast');
@@ -257,122 +269,467 @@ a:hover .arrow{transform:translateX(4px)}
 </script>
 <script>
 (()=>{
-  const hero=document.querySelector('.hero'),lift=document.querySelector('.lift');
-  const screen=lift.querySelector('.screen'),beats=lift.querySelectorAll('.beat');
+  const film=document.getElementById('film'),stage=document.getElementById('stage');
+  const hero=stage.querySelector('.hero'),screen=stage.querySelector('.screen'),beats=screen.querySelectorAll('.beat');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const clamp=x=>Math.max(0,Math.min(x,1));
-  let frame=0,last=0,target=.42,position=.42;
+  const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+  const isFile=location.protocol==='file:';
+  const preferPack=!isFile&&(
+    matchMedia('(pointer: coarse)').matches||
+    /iPhone|iPad|iPod|Android|Mobile|MicroMessenger/i.test(navigator.userAgent)
+  );
+  const INIT_X=51/120;
+  let frame=0,last=0,target1=INIT_X,pos1=INIT_X,pos2=0,noBitmap=false;
+
   function schedule(){
     if(!frame&&!reduced.matches&&!document.hidden)frame=requestAnimationFrame(draw);
   }
-  // 只允许一次未完成的 seek。视频忙时保留最新目标，完成后再取样。
-  function track(id){
-    const video=document.getElementById(id);
-    // 连续跳帧会使远程范围请求频繁中止。每幕只下载一次，再在本地定位；支持中断与错误自愈释放。
-    let loading=false, failed=false, blobUrl=null, ctrl=null;
+
+  async function decodeWebp(blob){
+    if(typeof createImageBitmap==='function'&&!noBitmap){
+      try{return await createImageBitmap(blob)}catch{noBitmap=true}
+    }
+    const url=URL.createObjectURL(blob);
+    try{
+      const img=new Image();
+      img.decoding='async';
+      img.src=url;
+      if(img.decode)await img.decode();
+      else await new Promise((res,rej)=>{img.onload=res;img.onerror=rej});
+      return img;
+    }finally{URL.revokeObjectURL(url)}
+  }
+
+  // 桌面端走 fastdecode MP4 按帧去重寻帧；移动端/WKWebView（iOS Chrome/微信/Safari/低电量模式）走渐进式 WebP 帧包绘入 Canvas。
+  function createTrack(videoId,canvasId,readyNorm,onFirstReady){
+    const video=document.getElementById(videoId),canvas=document.getElementById(canvasId);
+    const ctx=canvas.getContext('2d',{alpha:false});
+    let mode=preferPack?'pack':'video';
+    let gen=0,paintSeq=0,loading=false,failed=false,triedFallback=false,ctrl=null,blobUrl=null,notified=false;
+    let totalFrames=121,curIdx=-1,pendingIdx=-1;
+    // FWP 渐进流与 8 帧 LRU 位图缓存（单轨峰值 ~20.3 MiB，离场自动释放位图保留 2MB 压缩帧）
+    let blobs=[],streamDone=false,cache=new Map(),decoding=false,wantedIdx=-1;
+
+    function fireReady(){
+      if(!notified){notified=true;onFirstReady?.();}
+    }
+    function clearCache(){
+      for(const bmp of cache.values())bmp.close?.();
+      cache.clear();
+    }
     function cleanup(){
-      ctrl?.abort();ctrl=null;loading=false;
+      gen++;paintSeq++;
+      ctrl?.abort();ctrl=null;loading=false;decoding=false;streamDone=false;
+      curIdx=-1;pendingIdx=-1;wantedIdx=-1;blobs=[];
+      clearCache();
       video.classList.remove('ready');
+      canvas.classList.remove('ready');
       video.removeAttribute('src');
       video.load();
       if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null;}
     }
+    function syncVisibility(){
+      if(mode==='pack'){video.hidden=true;canvas.hidden=false;}
+      else{canvas.hidden=true;video.hidden=false;}
+    }
+    syncVisibility();
+
+    function lruPut(idx,bmp){
+      if(cache.has(idx)){
+        const prev=cache.get(idx);
+        if(prev!==bmp)prev.close?.();
+        cache.delete(idx);
+      }
+      cache.set(idx,bmp);
+      while(cache.size>8){
+        const oldest=cache.keys().next().value;
+        cache.get(oldest)?.close?.();
+        cache.delete(oldest);
+      }
+    }
+
+    function paintBitmap(idx,bmp){
+      paintSeq++;
+      ctx.drawImage(bmp,0,0,canvas.width,canvas.height);
+      curIdx=idx;
+      canvas.classList.add('ready');
+      fireReady();
+    }
+
+    async function pumpDecode(){
+      if(decoding||mode!=='pack')return;
+      decoding=true;
+      const myGen=gen;
+      try{
+        while(myGen===gen&&wantedIdx>=0&&wantedIdx<blobs.length&&wantedIdx!==curIdx&&!reduced.matches){
+          const idx=wantedIdx;
+          if(cache.has(idx)){
+            const bmp=cache.get(idx);
+            cache.delete(idx);cache.set(idx,bmp);
+            paintBitmap(idx,bmp);
+            continue;
+          }
+          const blob=blobs[idx];
+          if(!blob)break;
+          const seqBefore=paintSeq;
+          const bmp=await decodeWebp(blob);
+          if(myGen!==gen||reduced.matches||mode!=='pack'){bmp.close?.();return;}
+          lruPut(idx,bmp);
+          // 若异步解码期间未发生同步缓存命中覆盖，则立即输出当前已解码帧，保证连续滚动中画面持续推进不冻帧
+          if(paintSeq===seqBefore)paintBitmap(idx,bmp);
+        }
+      }catch{
+        if(myGen===gen){failed=true;cleanup();}
+      }finally{if(myGen===gen)decoding=false;}
+    }
+
+    async function loadPack(){
+      if(loading||failed||reduced.matches||streamDone)return;
+      loading=true;blobs=[];clearCache();
+      syncVisibility();
+      const myGen=gen;
+      const myCtrl=ctrl=new AbortController();
+      const chunks=[];
+      let headIdx=0,headOff=0,buffered=0;
+      function pushChunk(u8){chunks.push(u8);buffered+=u8.byteLength;}
+      function pullBytes(n){
+        const out=new Uint8Array(n);
+        let written=0;
+        while(written<n){
+          const cur=chunks[headIdx];
+          const take=Math.min(n-written,cur.byteLength-headOff);
+          out.set(cur.subarray(headOff,headOff+take),written);
+          written+=take;headOff+=take;buffered-=take;
+          if(headOff>=cur.byteLength){chunks[headIdx]=null;headIdx++;headOff=0;}
+        }
+        return out;
+      }
+      let parsedHeader=false,lens=null;
+      function drainFrames(){
+        if(!parsedHeader){
+          if(buffered<12)return;
+          const peek=pullBytes(12);
+          const dv=new DataView(peek.buffer);
+          if(peek[0]!==0x46||peek[1]!==0x57||peek[2]!==0x50||peek[3]!==0x31)throw new Error('Bad FWP');
+          const w=dv.getUint16(4,true),h=dv.getUint16(6,true),cnt=dv.getUint32(8,true);
+          if(!w||!h||cnt<2||cnt>600)throw new Error('Invalid FWP dimensions');
+          if(canvas.width!==w)canvas.width=w;
+          if(canvas.height!==h)canvas.height=h;
+          totalFrames=cnt;
+          lens={cnt,bytes:null};
+          parsedHeader=true;
+        }
+        if(lens&&!lens.bytes){
+          const need=lens.cnt*4;
+          if(buffered<need)return;
+          const lb=pullBytes(need);
+          const dv=new DataView(lb.buffer);
+          const arr=new Uint32Array(lens.cnt);
+          for(let i=0;i<lens.cnt;i++){
+            const fl=dv.getUint32(i*4,true);
+            if(!fl||fl>4*1024*1024)throw new Error('Invalid FWP frame length');
+            arr[i]=fl;
+          }
+          lens.bytes=arr;
+        }
+        if(lens&&lens.bytes){
+          let added=false;
+          while(blobs.length<lens.cnt&&buffered>=lens.bytes[blobs.length]){
+            const fLen=lens.bytes[blobs.length];
+            blobs.push(new Blob([pullBytes(fLen)],{type:'image/webp'}));
+            added=true;
+          }
+          const minNeeded=Math.min(lens.cnt-1,Math.round(readyNorm*(lens.cnt-1)));
+          if(added&&(blobs.length>minNeeded||canvas.classList.contains('ready')))schedule();
+        }
+      }
+      try{
+        const res=await fetch(video.dataset.fwp,{signal:myCtrl.signal});
+        if(!res.ok)throw new Error('Pack unavailable');
+        if(res.body&&res.body.getReader){
+          const reader=res.body.getReader();
+          while(true){
+            const {done,value}=await reader.read();
+            if(done)break;
+            if(myGen!==gen||reduced.matches||myCtrl.signal.aborted){reader.cancel();return;}
+            if(value&&value.byteLength){pushChunk(value);drainFrames();}
+          }
+        }else{
+          const buf=new Uint8Array(await res.arrayBuffer());
+          if(myGen!==gen||reduced.matches||myCtrl.signal.aborted)return;
+          pushChunk(buf);drainFrames();
+        }
+        if(myGen!==gen)return;
+        // EOF 严格完整性校验：拒绝截断包避免半包死锁或无限重试循环
+        if(!parsedHeader||!lens||!lens.bytes||blobs.length!==lens.cnt||buffered!==0){
+          throw new Error('Truncated FWP');
+        }
+        streamDone=true;
+        schedule();
+      }catch(err){
+        if(myGen===gen&&err?.name!=='AbortError'){
+          if(!isFile&&!triedFallback){triedFallback=true;cleanup();mode='video';failed=false;loadVideo();return;}
+          failed=true;cleanup();
+        }
+      }finally{if(ctrl===myCtrl){ctrl=null;loading=false;}}
+    }
+
     async function loadVideo(){
-      if(loading || failed || reduced.matches || video.hasAttribute('src'))return;
+      if(loading||failed||reduced.matches||video.hasAttribute('src'))return;
       loading=true;
+      syncVisibility();
+      const myGen=gen;
       const myCtrl=ctrl=new AbortController();
       try{
         const src=video.dataset.src;
-        if(location.protocol==='file:'){
+        if(isFile){
           video.src=src;
         }else{
-          const response=await fetch(src,{signal:myCtrl.signal});
-          if(!response.ok)throw new Error('Film unavailable');
-          const file=await response.blob();
-          if(reduced.matches||myCtrl.signal.aborted)return;
+          const res=await fetch(src,{signal:myCtrl.signal});
+          if(!res.ok)throw new Error('Film unavailable');
+          const file=await res.blob();
+          if(myGen!==gen||reduced.matches||myCtrl.signal.aborted)return;
           if(blobUrl)URL.revokeObjectURL(blobUrl);
           blobUrl=URL.createObjectURL(file);
           video.src=blobUrl;
         }
       }catch(err){
-        if(err?.name!=='AbortError'){failed=true;cleanup();}
+        if(myGen===gen&&err?.name!=='AbortError'){
+          if(!isFile&&!triedFallback){triedFallback=true;cleanup();mode='pack';failed=false;loadPack();return;}
+          failed=true;cleanup();
+        }
       }finally{if(ctrl===myCtrl){ctrl=null;loading=false;}}
     }
-    reduced.addEventListener?.('change',()=>{if(reduced.matches)cleanup();else{failed=false;schedule();}});
-    addEventListener('pagehide',()=>{if(blobUrl){cleanup();failed=false;}});
-    video.addEventListener('loadeddata',schedule);
-    window.addEventListener('online',()=>{if(failed||video.error){cleanup();failed=false;schedule();}});
-    // 连续拖动时也在第一个已完成的目标帧上揭开海报，无需等指针静止。
-    video.addEventListener('seeked',()=>{
-      if(video.readyState>=2&&!video.error)video.classList.add('ready');
-      schedule();
-    });
-    video.addEventListener('error',()=>{failed=true;cleanup();});
-    return progress=>{
-      loadVideo();
-      if(loading||!Number.isFinite(video.duration)||video.error||video.seeking)return;
-      if(!video.seekable.length||!video.seekable.end(video.seekable.length-1))return;
-      const time=Math.min(progress*video.duration,video.duration-1/48);
-      if(Math.abs(video.currentTime-time)>.001){
-        video.currentTime=time;
+
+    function seekVideoToIdx(idx){
+      pendingIdx=-1;
+      curIdx=idx;
+      const dur=video.duration;
+      const t=Math.min((idx+0.25)/24,dur-1/96);
+      if(Math.abs(video.currentTime-t)>0.004){
+        video.currentTime=Math.max(0,t);
       }else if(video.readyState>=2){
         video.classList.add('ready');
+        fireReady();
       }
-    };
+    }
+
+    video.addEventListener('loadedmetadata',()=>{
+      if(Number.isFinite(video.duration)&&video.duration>0){
+        totalFrames=Math.max(2,Math.round(video.duration*24));
+      }
+    });
+    video.addEventListener('loadeddata',schedule);
+    video.addEventListener('seeked',()=>{
+      if(mode!=='video')return;
+      if(video.readyState>=2&&!video.error){
+        video.classList.add('ready');
+        fireReady();
+      }
+      if(pendingIdx>=0&&pendingIdx!==curIdx&&!video.seeking){
+        seekVideoToIdx(pendingIdx);
+      }else if(pendingIdx===curIdx){
+        pendingIdx=-1;
+      }
+    });
+    video.addEventListener('error',()=>{
+      if(mode==='video'&&!isFile&&!triedFallback){
+        triedFallback=true;cleanup();mode='pack';failed=false;loadPack();return;
+      }
+      failed=true;cleanup();
+    });
+
+    reduced.addEventListener?.('change',()=>{if(reduced.matches)cleanup();else{failed=false;schedule();}});
+    addEventListener('pagehide',()=>{cleanup();failed=false;});
+    window.addEventListener('online',()=>{if(failed){cleanup();failed=false;triedFallback=false;schedule();}});
+
+    function warmup(){
+      if(mode==='pack')loadPack();
+      else loadVideo();
+    }
+
+    function render(progress){
+      warmup();
+      if(failed||reduced.matches)return;
+      if(mode==='pack'){
+        if(!blobs.length)return;
+        const targetIdx=Math.max(0,Math.min(totalFrames-1,Math.round(progress*(totalFrames-1))));
+        const minReady=Math.min(totalFrames-1,Math.round(readyNorm*(totalFrames-1)));
+        if(!canvas.classList.contains('ready')&&blobs.length<=minReady)return;
+        const idx=Math.min(targetIdx,blobs.length-1);
+        // 先更新最新目标以覆盖在途旧解码请求，防止 51->52->51 反向拖拽最终错落到 52
+        wantedIdx=idx;
+        if(idx===curIdx&&canvas.classList.contains('ready'))return;
+        if(cache.has(idx)){
+          const bmp=cache.get(idx);
+          cache.delete(idx);cache.set(idx,bmp);
+          paintBitmap(idx,bmp);
+          return;
+        }
+        pumpDecode();
+        return;
+      }
+      if(loading||!Number.isFinite(video.duration)||video.error)return;
+      if(!video.seekable.length||!video.seekable.end(video.seekable.length-1))return;
+      const idx=Math.max(0,Math.min(totalFrames-1,Math.round(progress*(totalFrames-1))));
+      if(video.seeking){pendingIdx=idx;return;}
+      if(idx===curIdx&&video.classList.contains('ready')){pendingIdx=-1;return;}
+      seekVideoToIdx(idx);
+    }
+
+    render.warmup=warmup;
+    render.trimCache=()=>{if(cache.size>1){const keep=cache.get(curIdx);for(const [k,v] of cache){if(k!==curIdx)v.close?.();}cache.clear();if(keep)cache.set(curIdx,keep);}};
+    render.state=()=>({mode,totalFrames,curIdx,loadedFrames:blobs.length,streamDone,failed,ready:canvas.classList.contains('ready')||video.classList.contains('ready')});
+    return render;
   }
-  const rotate=track('v1'),float=track('v2');
+
+  let act2;
+  const rotate=createTrack('v1','c1',INIT_X,()=>{
+    // 第一幕首帧就绪后立即后台预热第二幕，消除向下滚动时的首次等待
+    setTimeout(()=>act2?.warmup(),60);
+  });
+  act2=createTrack('v2','c2',0);
+  window.__HERO_TRACKS__={act1:rotate,act2};
+
   function caption(node,p,start,end){
     const opacity=clamp(Math.min(p-start,end-p)/.09);
-    node.style.opacity=opacity;
-    node.style.transform='translateY('+((1-opacity)*(p<(start+end)/2?12:-12))+'px)';
+    node.style.opacity=opacity.toFixed(3);
+    node.style.transform='translateY('+((1-opacity)*(p<(start+end)/2?12:-12)).toFixed(1)+'px)';
   }
+
   function draw(now){
     frame=0;
     if(reduced.matches)return;
-    const rect=lift.getBoundingClientRect(),h=innerHeight;
-    const entry=clamp(1-rect.top/h);
-    const p=clamp(-rect.top/(rect.height-h));
-    // 两段影片共用同一视口，交接处先收暗，避免同时出现两个人物。
-    hero.style.opacity=entry<.5?1-.9*entry:0;
-    hero.style.setProperty('--rise',-entry*90+'px');
-    hero.inert=entry>=.5;
-    screen.style.transform='translateY('+(-Math.max(0,rect.top))+'px)';
-    screen.style.opacity=entry<.5?0:.55+.9*(entry-.5);
-    if(entry<.5){
-      const dt=Math.min(64,now-last||16);
-      position+=(target-position)*(1-Math.exp(-dt/85));
-      if(Math.abs(position-target)<.0005)position=target;
-      else schedule();
-      rotate(position);
-    }
+    const rect=film.getBoundingClientRect(),h=innerHeight;
+    const span=Math.max(1,rect.height-h);
+    const u=clamp(-rect.top/span);
+    const dt=Math.min(64,now-last||16.67);
     last=now;
-    if(rect.top<h&&rect.bottom>0){
-      float(p);
-      caption(beats[0],p,.15,.50);
-      caption(beats[1],p,.55,.92);
+
+    // 单一原生 sticky 舞台叠放：前 10% 行程先把第一幕人物头部平滑收正到第 0 帧（与第二幕首帧像素对齐，消除方块头重影），
+    // 两幕共用同一媒体几何框与 --cam 位移（消除移动端上下错位重影），0.08~0.24 零暗陷交接并连续起飞。
+    const copyA=clamp(1-u/.18);
+    hero.style.setProperty('--copy-a',copyA.toFixed(3));
+    hero.style.setProperty('--rise',(-Math.min(u,.24)*280).toFixed(1)+'px');
+    stage.style.setProperty('--cam',smooth(.20,.44,u).toFixed(4));
+    const rawCross=smooth(.08,.24,u);
+    const st2=act2.state();
+    const cross=(st2.ready||st2.failed)?rawCross:0;
+    const heroDone=cross>=.999;
+    hero.style.visibility=heroDone?'hidden':'visible';
+    hero.inert=u>=.18;
+    if(heroDone)rotate.trimCache();
+
+    screen.style.opacity=cross.toFixed(4);
+    screen.style.visibility=cross>.001?'visible':'hidden';
+    screen.style.pointerEvents=cross>.5?'auto':'none';
+
+    let moving1=false,moving2=false;
+    const aim1=target1*(1-smooth(0,.10,u));
+    if(!heroDone&&rect.bottom>0){
+      pos1+=(aim1-pos1)*(1-Math.exp(-dt/68));
+      if(Math.abs(pos1-aim1)<.0008)pos1=aim1;
+      else moving1=true;
+      rotate(pos1);
     }
+
+    const pTarget=clamp((u-.08)/.92);
+    if(u>.002&&rect.bottom>0){
+      act2.warmup();
+    }
+    if((rawCross>.001||u>.02)&&rect.bottom>0){
+      pos2+=(pTarget-pos2)*(1-Math.exp(-dt/38));
+      if(Math.abs(pos2-pTarget)<.0008)pos2=pTarget;
+      else moving2=true;
+      act2(pos2);
+      caption(beats[0],pos2,.09,.47);
+      caption(beats[1],pos2,.53,.93);
+    }else if(u===0){
+      pos2=0;
+      act2.trimCache();
+    }
+    if(rect.bottom<=0){
+      rotate.trimCache();
+      act2.trimCache();
+    }
+
+    if(moving1||moving2)schedule();
   }
-  function aim(event){
+
+  // 桌面鼠标跟随横向光标；手机触屏区分横向拖拽旋转与纵向自然翻页，手势结束或点按钮时严密清理状态防串扰
+  function aimMouse(x){
     if(reduced.matches||hero.inert)return;
-    const rect=hero.getBoundingClientRect();
-    target=clamp((event.clientX-rect.left)/rect.width);
+    const rect=stage.getBoundingClientRect();
+    target1=clamp((x-rect.left)/Math.max(1,rect.width));
     if(!frame)last=performance.now()-16;
     schedule();
   }
-  hero.addEventListener('pointermove',aim);
-  hero.addEventListener('pointerdown',aim);
+
+  let dragActive=false,dragX=0,dragY=0,dragBase=INIT_X,dragAxis=0;
+  function clearTouchDrag(){dragActive=false;dragAxis=0;}
+  function startTouchDrag(x,y){
+    clearTouchDrag();
+    if(reduced.matches||hero.inert)return;
+    dragActive=true;dragX=x;dragY=y;dragBase=pos1;
+  }
+  function moveTouchDrag(x,y){
+    if(!dragActive||reduced.matches||hero.inert){clearTouchDrag();return;}
+    const dx=x-dragX,dy=y-dragY;
+    if(!dragAxis){
+      if(Math.hypot(dx,dy)<5)return;
+      dragAxis=Math.abs(dx)>=Math.abs(dy)*.8?1:-1;
+    }
+    if(dragAxis===1){
+      target1=clamp(dragBase+dx/Math.max(180,stage.clientWidth*.68));
+      if(!frame)last=performance.now()-16;
+      schedule();
+    }
+  }
+
+  stage.addEventListener('pointermove',e=>{
+    if(!e.pointerType||e.pointerType==='mouse'){aimMouse(e.clientX);return;}
+    if(e.buttons)moveTouchDrag(e.clientX,e.clientY);
+  });
+  stage.addEventListener('pointerdown',e=>{
+    if(e.target.closest('a,button')){clearTouchDrag();return;}
+    if(!e.pointerType||e.pointerType==='mouse'){aimMouse(e.clientX);return;}
+    startTouchDrag(e.clientX,e.clientY);
+  });
+  stage.addEventListener('pointerup',clearTouchDrag);
+  stage.addEventListener('pointercancel',clearTouchDrag);
+
+  stage.addEventListener('touchstart',e=>{
+    if(e.touches.length!==1||e.target.closest('a,button')){clearTouchDrag();return;}
+    startTouchDrag(e.touches[0].clientX,e.touches[0].clientY);
+  },{passive:true});
+  stage.addEventListener('touchmove',e=>{
+    if(e.touches.length!==1){clearTouchDrag();return;}
+    moveTouchDrag(e.touches[0].clientX,e.touches[0].clientY);
+  },{passive:true});
+  stage.addEventListener('touchend',clearTouchDrag,{passive:true});
+  stage.addEventListener('touchcancel',clearTouchDrag,{passive:true});
+
   document.querySelector('.explore a').onclick=event=>{
     event.preventDefault();
-    const offset=reduced.matches?0:(lift.offsetHeight-innerHeight)*.28;
-    scrollTo({top:lift.getBoundingClientRect().top+scrollY+offset,behavior:reduced.matches?'instant':'smooth'});
+    if(reduced.matches){
+      scrollTo({top:screen.getBoundingClientRect().top+scrollY,behavior:'instant'});
+      return;
+    }
+    const targetTop=film.getBoundingClientRect().top+scrollY+(film.offsetHeight-innerHeight)*.32;
+    scrollTo({top:targetTop,behavior:'smooth'});
   };
+
   function motion(){
     hero.inert=false;
     for(const node of [hero,screen,...beats])node.removeAttribute('style');
-    schedule();
+    if(!reduced.matches){
+      rotate.warmup();
+      schedule();
+    }
   }
   reduced.addEventListener('change',motion);
-  addEventListener('scroll',schedule,{passive:true});
+  addEventListener('scroll',()=>{if(!frame)last=performance.now()-16;schedule();},{passive:true});
   addEventListener('resize',schedule);
   addEventListener('pageshow',schedule);
   document.addEventListener('visibilitychange',schedule);

@@ -94,12 +94,18 @@ h1 span{display:inline-block}
 .hs.l span{left:auto;right:38px}
 .hs[aria-pressed=true] span,.hs:hover span{opacity:1}
 .load{position:absolute;inset:0;display:grid;place-content:center;color:var(--text)}
+.load:not([hidden])~.hint{opacity:0}
 .grid article{border-top:var(--rule);padding-top:20px}
 .grid p{font-size:15px;line-height:1.8}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3.4vw,64px);margin-top:clamp(44px,5vw,88px)}
-/* 两张教学图原底为白，平时压暗一档，指向时还原 */
-.shots img{filter:brightness(.78);transition:filter .3s}
-.shots a:is(:hover,:focus-visible) img{filter:none}
+.shots figure{display:flex;flex-direction:column}
+/* 两张白底教学图置入统一比例暗黑展框并降亮，消除刺眼补丁感与图注高低差 */
+.shots a{display:grid;place-items:center;aspect-ratio:16/10;padding:14px;background:var(--paper);border:var(--rule);overflow:hidden}
+.shots img{width:100%;height:100%;object-fit:contain;filter:brightness(.74) contrast(1.03);transition:filter .3s}
+@media(hover:hover){
+ .shots a:hover img{filter:brightness(.94)}
+}
+.shots a:focus-visible img{filter:brightness(.94)}
 figcaption{margin-top:12px;font-size:13px}
 .credit{border-top:var(--rule);padding:28px 0;font-size:13px;line-height:1.8}
 .credit p{margin-bottom:12px;max-width:74em}
@@ -229,10 +235,9 @@ figcaption{margin-top:12px;font-size:13px}
     <h2 class="cue">牙齿移动时，牙槽骨如何变化？</h2>
     <div class="teach" id="teach" aria-live="polite"></div>
 </aside></div>
-<p class="note">双根磨牙剖面为教学示意，位移与牙周膜宽度作了放大处理。图示参数仅用于说明原理，不构成诊疗建议。　<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11915602/" target="_blank" rel="noopener">参考文献 ↗</a></p>
+<p class="note">双根磨牙剖面为教学示意，位移与牙周膜宽度作了放大处理，不构成诊疗建议。　<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11915602/" target="_blank" rel="noopener">参考文献 ↗</a></p>
 
 </div>
-<p class="note">模型颜色、比例及病变形态为教学示意，不代表具体患者。仅作教学科普示意，不构成医疗诊断建议。</p>
 </section>
 <section class="block">
 <div class="grid">
